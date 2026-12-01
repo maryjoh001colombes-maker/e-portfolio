@@ -264,6 +264,69 @@ img {
  
  
       
+    
+/* Petits boutons des sites de la rubrique Projets */
+.btn-projet {
+    display: inline-block;
+    padding: 4px 14px;
+    background-color: #000;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: bold;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+.btn-projet:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Projets côte à côte avec défilement sur le côté, séparés par une ligne noire épaisse */
+.projets-grille {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-top: 10px;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+}
+.projet-colonne {
+    flex: 0 0 380px;
+    width: 380px;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    background-color: rgba(255, 255, 255, 0.12);
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+}
+.projet-colonne + .projet-colonne {
+    border-left: 8px solid #000;
+}
+.projet-colonne ul {
+    padding-left: 18px;
+}
+.projets-grille::-webkit-scrollbar {
+    height: 14px;
+}
+.projets-grille::-webkit-scrollbar-thumb {
+    background: #fff;
+    border-radius: 10px;
+}
+.projets-grille::-webkit-scrollbar-track {
+    background: #000;
+    border-radius: 10px;
+}
+.projets-grille {
+    scrollbar-color: #fff #000;
+}
+
     </style>
 </head>
  
@@ -577,7 +640,10 @@ img {
     <hr class="separateur">
     <div id="Projets" class="section">
         <h3>Projets</h3>
-        <div>
+
+        <div class="projets-grille">
+
+        <div class="projet-colonne">
         <p>Organisation de l'afterwork du Lycée Turgot</p>
         <ul>
     <li><strong>Type de projet :</strong> Afterwork au lycée Turgot</li>
@@ -610,16 +676,11 @@ img {
     </li>
     
     </ul>
-    </div>
- 
- 
-        <div>
-        <p>Création d'un site pour un Papothé et chouchouthé <div>
-        <p>( Site web : <a href="https://sansikag.github.io/Projet-Laurine/" target="_blank" style="color: white; text-decoration: underline;">https://sansikag.github.io/Projet-Laurine/</a>)</p></div></p>
         </div>
- 
- 
-        <div>
+
+        <div class="projet-colonne">
+        <p>Création d'un site pour un Papothé et chouchouthé</p>
+        <a class="btn-projet" href="https://sansikag.github.io/Projet-Laurine/" target="_blank">Papothé &amp; Chouchouthé</a>
         <ul>  
     <li><strong>Type de projet :</strong> Création d'un site web vitrine</li>
     <li><strong>Client :</strong> Laurine entrepreneure de l'institut de beauté</li>
@@ -646,7 +707,49 @@ img {
         <div>- Page de contact avec formulaire</div>
     </li>
     </ul>
-    </div>
+        </div>
+
+        <div class="projet-colonne">
+        <p>Création d'un site e-commerce de maillots de foot : Maillot Pirate</p>
+        <a class="btn-projet" href="https://chaima951.github.io/site-foot/" target="_blank">Maillot Pirate</a>
+        <ul>
+    <li><strong>Type de projet :</strong> Création d'un site web pour une boutique en ligne de maillots de foot (projet de groupe)</li>
+    <li><strong>Équipe :</strong> Mary JOH, Chaima ABDELANINE, Sansika GHANAPRAGASAM (BTS SIO 1A)</li>
+    <li><strong>Période :</strong> du 4 au 21 novembre 2025</li>
+    <li><strong>Budget :</strong> 0 €</li>
+    <li><strong>Objectif :</strong> Présenter les maillots des différents clubs, améliorer la visibilité de la boutique et faciliter l'achat en ligne</li>
+    <li><strong>Public visé :</strong> Supporters, passionnés de football et collectionneurs</li>
+
+    <li><strong>Pages du site :</strong>
+        <div>- Accueil : présentation de la boutique et logo</div>
+        <div>- Clubs : maillots de tous les clubs avec photo et prix</div>
+        <div>- Contact : lien vers la page Instagram de la boutique</div>
+    </li>
+
+    <li><strong>Design :</strong>
+        <div>- Thème sombre, style moderne et minimaliste</div>
+        <div>- Couleurs : bleu marine, bleu clair, rose bonbon et gris anthracite</div>
+    </li>
+
+    <li><strong>Outils utilisés :</strong>
+        <div>- Visual Studio Code, HTML, CSS et JavaScript</div>
+        <div>- GitHub (hébergement avec GitHub Pages)</div>
+        <div>- Google Drive et Google Docs (travail en équipe), GanttProject, Excel</div>
+    </li>
+
+    <li><strong>Gestion de projet :</strong>
+        <div>- Cahier des charges</div>
+        <div>- Schéma d'infrastructure</div>
+        <div>- Cahier des tests et cahier des recettes</div>
+        <div>- Diagramme de Gantt (8 tâches, répartition des tâches entre les 3 membres)</div>
+        <div>- Livrable</div>
+    </li>
+
+    <li><strong>Recette :</strong> la plupart des critères sont validés (pages, design, hébergement, contact). Restent à finaliser : le paiement en ligne, la zone des clubs, la mise en avant des nouveautés et les textes de présentation</li>
+    </ul>
+        </div>
+
+        </div>
     </div>
     
     <hr class="separateur">
