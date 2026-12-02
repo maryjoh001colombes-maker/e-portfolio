@@ -539,7 +539,7 @@ img {
     <div id="Veille" class="section">
         <h3>Veille</h3>
         <div style="display: flex; justify-content: center;">
-            <a class="btn-projet" href="sujet-de-veille.pdf" target="_blank">Veille technologique</a>
+            <a class="btn-projet" href="veille informatique.pdf" target="_blank">Veille technologique</a>
         </div>
     </div>
  
@@ -548,84 +548,64 @@ img {
     <hr class="separateur">
     <div id="Compétence" class="section">
         <h3>Compétences</h3>
- 
-        
+
         <h4>Administration système</h4>
         <ul>
-            <li>Administration et gestion de l'active directory <a href="pdf/installation_active_directory.pdf" data-pdf="active_directory" target="_blank" style="color: white; text-decoration: underline;">(Installation Active Directory .PDF)</a></li>
-            <li>Gestion du Bios d'un pc</li>
-            <li>SMAX -> Gestion du système d'incidents</li>
+            <li><strong>Active Directory (Windows Server)</strong> — Déploiement d\'un domaine Active Directory : création d\'unités d\'organisation, gestion des utilisateurs, des groupes et des droits d\'accès, intégration des postes clients au domaine. <a href="pdf/installation_active_directory.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation Active Directory .PDF)</a></li>
+            <li><strong>Masterisation de postes avec SCCM</strong> — Déploiement d\'images Windows en entreprise : purge de l\'ancien objet dans SCCM et Active Directory, démarrage PXE, déploiement de l\'image, forçage des stratégies de groupe avec <code>gpupdate /force</code>.</li>
+            <li><strong>SMAX (Service Management)</strong> — Traitement des incidents et des demandes au sein d\'une équipe support de niveau 2 : prise en charge des tickets, mise à jour de l\'inventaire et traçabilité des interventions.</li>
+            <li><strong>BIOS / UEFI</strong> — Diagnostic matériel de niveau poste : résolution d\'un problème d\'horloge lié à la pile CMOS, configuration des options de démarrage pour le boot réseau (PXE).</li>
         </ul>
- 
-        
-        <h4>Virtualisation de machines</h4>
+
+        <h4>Virtualisation et conteneurisation</h4>
         <ul>
-            <li>windows -> installation de windows client et serveur sur virtualbox</li>
-            <li>Linux -> installation d'ubuntu, debian, arch linux <a href="pdf/installation_client_debian.pdf" data-pdf="client_debian" target="_blank" style="color: white; text-decoration: underline;">(Installation client Debian .PDF)</a> <a href="pdf/installation_arch_linux.pdf" data-pdf="arch_linux" target="_blank" style="color: white; text-decoration: underline;">(Installation Arch Linux .PDF)</a></li>
-            <li>      -> administration système linux avec l'installation d'apache2, mysql et mariadb, php <a href="pdf/installation_lamp.pdf" data-pdf="lamp" target="_blank" style="color: white; text-decoration: underline;">(Installation LAMP .PDF)</a></li>
-            <li>Proxmox -> installation de windows client, serveur et debian sur proxmox <a href="pdf/installation_proxmox.pdf" data-pdf="proxmox" target="_blank" style="color: white; text-decoration: underline;">(Installation Proxmox .PDF)</a></li>
-            <li>Docker -> installation de glpi à l'aide de docker <a href="pdf/installation_docker.pdf" data-pdf="docker" target="_blank" style="color: white; text-decoration: underline;">(Installation Docker .PDF)</a></li>
-            <li>WordPress -> installation d'un site WordPress sur serveur LAMP <a href="pdf/installation_wordpress.pdf" data-pdf="wordpress" target="_blank" style="color: white; text-decoration: underline;">(Installation WordPress .PDF)</a></li>
- 
+            <li><strong>VirtualBox</strong> — Installation et configuration de machines virtuelles Windows client et serveur : configuration avancée en ligne de commande (VBoxManage), création de sous-réseaux virtuels.</li>
+            <li><strong>Proxmox VE</strong> — Création et administration de machines virtuelles Windows et Debian sur un hyperviseur de type bare-metal : gestion des stockages, des snapshots et de la console. <a href="pdf/installation_proxmox.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation Proxmox .PDF)</a></li>
+            <li><strong>Docker</strong> — Conteneurisation de l\'outil de gestion de parc GLPI : déploiement via Docker, gestion des volumes persistants et de la base de données associée. <a href="pdf/installation_docker.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation Docker .PDF)</a></li>
+            <li><strong>Linux (Ubuntu, Debian, Arch)</strong> — Installation de distributions variées et administration système : gestion des paquets, des services et des utilisateurs. <a href="pdf/installation_client_debian.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation client Debian .PDF)</a> <a href="pdf/installation_arch_linux.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation Arch Linux .PDF)</a></li>
+            <li><strong>Stack LAMP</strong> — Mise en place d\'un serveur web complet sous Linux : Apache2, MySQL/MariaDB et PHP, puis hébergement d\'un site WordPress dessus. <a href="pdf/installation_lamp.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation LAMP .PDF)</a> <a href="pdf/installation_wordpress.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation WordPress .PDF)</a></li>
         </ul>
- 
- 
-        <h4>Infrastructure</h4>
+
+        <h4>Infrastructure et gestion de parc</h4>
         <ul>
-            <li>Configurer une infrastructure (Cisco) -> gerer une infrastructure sur Packet Tracer</li>
-            <li>Virtualbox -> configuration avancée, CLI, sous réseaux virtuels</li>
-            <li>Docker -> installation de glpi à l'aide de docker <a href="pdf/installation_docker.pdf" data-pdf="docker" target="_blank" style="color: white; text-decoration: underline;">(Installation Docker .PDF)</a></li>
-            <li>Proxmox -> installation de machines sur proxmox</li>
-            <li>Glpi -> installation de Glpi sur le terminal d'ubuntu <a href="pdf/installation_glpi.pdf" data-pdf="glpi" target="_blank" style="color: white; text-decoration: underline;">(Installation GLPI .PDF)</a></li>
-            <li>pfSense -> installation et configuration d'un pare-feu pfSense <a href="pdf/installation_pfsense.pdf" data-pdf="pfsense" target="_blank" style="color: white; text-decoration: underline;">(Installation pfSense .PDF)</a></li>
-            <li>Ocs inventory -> installation d'Ocs inventory sur le terminal de debian </li>
-            <li>              -> installation d'agents sur ocs inventory à partir de l'importation d'un ficher sql </li>
+            <li><strong>pfSense</strong> — Installation et configuration d\'un pare-feu routeur : création des interfaces, règles de filtrage du trafic et traduction d\'adresses (NAT) pour segmenter un réseau. <a href="pdf/installation_pfsense.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation pfSense .PDF)</a></li>
+            <li><strong>GLPI</strong> — Déploiement de la solution de gestion des incidents et de l\'inventaire sur un serveur Ubuntu, avec configuration des entités et des tickets. <a href="pdf/installation_glpi.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation GLPI .PDF)</a></li>
+            <li><strong>OCS Inventory</strong> — Mise en place d\'un inventaire automatisé du parc : installation du serveur sur Debian puis déploiement des agents sur les postes, import des données via fichier SQL.</li>
+            <li><strong>Cisco Packet Tracer</strong> — Conception et configuration d\'infrastructures réseau simulées : adressage IP, routage, VLAN et tests de connectivité (certifié Cisco Networking Academy).</li>
         </ul>
- 
- 
+
         <h4>Réseau</h4>
         <ul>
-            <li>Cisco Packet Tracer</li>
-            <li>Basic Networking</li>
-            <li>Analyse réseau (Wireshark)</li>
-            <li>Gestion de la gestion des adresses IP (IPAM (IP Address Management))</li>
-            <li>Gestion du brassage</li>
+            <li><strong>Adressage IP et VLAN (IPAM)</strong> — Gestion du plan d\'adressage avec un outil IPAM : attribution d\'adresses IP statiques, association adresse MAC / VLAN et affectation d\'un nouveau poste à son VLAN sur le switch.</li>
+            <li><strong>Brassage et câblage</strong> — Brassage de prises réseau en baie et configuration du VLAN correspondant sur le switch, diagnostic physique avec testeur Fluke.</li>
+            <li><strong>Analyse de trafic (Wireshark)</strong> — Capture et analyse de trames réseau (ARP, DNS, TCP) pour diagnostiquer les pannes de connectivité.</li>
+            <li><strong>Diagnostic réseau</strong> — Méthodologie de résolution d\'incident : test de connectivité (<code>ping</code>, <code>ipconfig</code>), vérification dans l\'IPAM, contrôle du câblage et du port switch.</li>
         </ul>
- 
- 
-        <h4>Langage de programmation / Algorithmie</h4>
+
+        <h4>Cybersécurité</h4>
         <ul>
-            <li>Python</li>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>PHP</li>
-            <li>Mysql</li>
-            <li>Mariadb</li>
+            <li><strong>Détection et réponse (Cortex XDR)</strong> — Intervention sur un poste suspect : isolement du poste du réseau, lancement d\'un scan antivirus avancé en coordination avec l\'équipe cybersécurité.</li>
+            <li><strong>Sécurisation des données</strong> — Effacement sécurisé de disques durs obsolètes avant recyclage, conformément aux exigences de protection des données (certification RGPD obtenue).</li>
         </ul>
- 
- 
+
+        <h4>Développement web et bases de données</h4>
+        <ul>
+            <li><strong>Front-end (HTML, CSS, JavaScript)</strong> — Création de sites web responsive (site vitrine, e-commerce) : structuration sémantique, mise en page adaptative mobile/tablette/ordinateur et interactivité côté client.</li>
+            <li><strong>Back-end et bases de données (PHP, MySQL, MariaDB)</strong> — Développement de pages dynamiques et manipulation de bases de données relationnelles (requêtes SQL, création de schémas).</li>
+            <li><strong>Python et algorithmie</strong> — Résolution de problèmes algorithmiques et automatisation de scripts simples.</li>
+        </ul>
+
         <h4>Gestion de projet</h4>
         <ul>
-            <li>Cahier des charges</li>
-            <li>Cahier des tests</li>
-            <li>Cahier des recettes</li>
-            <li>Livrable</li>
-            <li>Diagramme de gantt</li>
+            <li><strong>Documentation projet</strong> — Rédaction des livrables attendus en mode projet : cahier des charges, cahier de tests, cahier de recettes et livrable final.</li>
+            <li><strong>Planification (diagramme de Gantt)</strong> — Découpage d\'un projet en tâches, répartition entre les membres de l\'équipe et suivi de l\'avancement avec GanttProject.</li>
         </ul>
- 
- 
+
         <h4>Bureautique</h4>
         <ul>
-            <li>Excel</li>
-            <li>Word</li>
-            <li>Powerpoint</li>
-            <li>LibreOffice</li>
+            <li><strong>Suite Microsoft Office et LibreOffice</strong> — Excel (tableaux croisés, formules), Word (documents structurés) et PowerPoint (présentations professionnelles), utilisés notamment pour les livrables de projet et le rapport de stage.</li>
         </ul>
-    </div>
-    
-    <hr class="separateur">
-    <div id="Certifications" class="section">
+    </div><div id="Certifications" class="section">
         <h3>Certifications</h3>
         
         <div class="enhanced-certs"> 
