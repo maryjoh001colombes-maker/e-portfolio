@@ -778,55 +778,55 @@ img {
 
         <div class="projet-colonne">
         <p>Conception de l'infrastructure systèmes et réseaux de la mairie de Veau</p>
+        <a class="btn-projet" href="https://drive.google.com/drive/folders/1bY0ue_USGKu6D5BeqZarUK7PPe8qALiI?usp=sharing" target="_blank">Mairie de Veau</a>
         <ul>
     <li><strong>Type de projet :</strong> Conception d'une infrastructure systèmes et réseaux pour une mairie multisite (BTS SIO SISR)</li>
     <li><strong>Client :</strong> Mairie de Veau (services sociaux : crèches, école maternelle, garderie, cantine commune)</li>
     <li><strong>Équipe :</strong> Mary JOH, Chaima ABDELANINE, Sansika GHANAPRAGASAM</li>
-    <li><strong>Période :</strong>Octobre 2026 à novembre 2026</li>
+    <li><strong>Période :</strong> Octobre 2026 à novembre 2026</li>
     <li><strong>Objectif :</strong> Relier la mairie et ses trois structures d'accueil dans un système d'information sécurisé : portail en ligne pour les familles, application métier pour les agents, cloisonnement des données sociales</li>
 
-    <li><strong>Architecture et virtualisation :</strong>
-        <div>- Hébergement mutualisé sur un hyperviseur Proxmox / VMware</div>
-        <div>- Une machine virtuelle par service : portail, application métier, base de données, Active Directory</div>
-        <div>- Isolation de chaque service technique tout en respectant la contrainte budgétaire</div>
+    <li><strong>Hébergement et virtualisation :</strong>
+        <div>- Serveur de virtualisation (Proxmox / VMware) hébergeant les machines virtuelles : portail, application métier, base de données, Active Directory</div>
+        <div>- Base de données centralisée (MariaDB / MySQL) et serveur de fichiers</div>
     </li>
 
     <li><strong>Services et applications :</strong>
-        <div>- Portail familles : application web sur serveur Nginx / Apache</div>
-        <div>- Application métier : instruction des dossiers, places disponibles, pointage des arrivées et départs, effectifs de la cantine</div>
-        <div>- Base de données MariaDB / MySQL et serveur de fichiers centralisés</div>
-        <div>- Espace de suivi social : Nextcloud avec accès cloisonné</div>
-        <div>- Serveur de messagerie Postfix (SMTP) pour les notifications automatiques aux familles</div>
+        <div>- Portail familles : application web et serveur web (Nginx / Apache)</div>
+        <div>- Application métier : inscriptions, accueil, cantine (Vue Cantine par date et par service)</div>
+        <div>- Espace de suivi social : Nextcloud</div>
+        <div>- Serveur de messagerie SMTP (Postfix) pour les notifications aux familles</div>
+        <div>- GLPI : gestion du parc informatique et des tickets d'incident</div>
+        <div>- SNMP : supervision des équipements réseau et des systèmes</div>
     </li>
 
-    <li><strong>Identités et droits d'accès :</strong>
+    <li><strong>Comptes et droits d'accès :</strong>
         <div>- Active Directory (LDAP) : un compte individuel par agent</div>
-        <div>- Authentification unique (SSO) avec Keycloak / CAS</div>
-        <div>- Droits par rôle et par structure via les groupes Active Directory</div>
-        <div>- Traçabilité des consultations sensibles avec un serveur de journaux Syslog</div>
+        <div>- Authentification unique (SSO) : Keycloak / CAS</div>
+        <div>- Droits attribués par rôle et par structure avec les groupes Active Directory</div>
+        <div>- Traçabilité des accès avec un serveur de journaux (Syslog)</div>
     </li>
 
     <li><strong>Réseau et sécurité :</strong>
-        <div>- Pare-feu pfSense / Stormshield</div>
-        <div>- Segmentation par VLAN et interconnexion sécurisée des quatre sites</div>
-        <div>- Portail familles placé en DMZ : aucun accès direct d'Internet vers les serveurs et bases internes</div>
-        <div>- VPN pour les agents habilités à distance</div>
-        <div>- Bornes Wi-Fi avec deux réseaux séparés : professionnel (tablettes des structures) et usager, isolé du réseau interne</div>
+        <div>- Entrée depuis Internet : IPS puis pare-feu (pfSense / Stormshield)</div>
+        <div>- Zone DMZ : Portail familles, Reverse Proxy, DNS, certificats et clés SSL (HTTPS)</div>
+        <div>- Réseau interne de la mairie : routeur, switch principal, 20 postes, téléphones IP</div>
+        <div>- VLAN et Wi-Fi avec deux réseaux séparés : VLAN Pro et VLAN Usager, isolé du réseau interne</div>
+        <div>- Tunnels VPN (OpenVPN) entre la mairie, les crèches, l'école maternelle, la garderie et la cantine commune</div>
+        <div>- VPN pour les accès distants des agents habilités</div>
     </li>
 
-    <li><strong>Sauvegarde et reprise d'activité :</strong>
-        <div>- Serveur de sauvegarde Veeam / Proxmox Backup et NAS</div>
-        <div>- Sauvegarde des bases métiers, des justificatifs et des droits d'accès</div>
-        <div>- Restaurations testées régulièrement</div>
+    <li><strong>Sauvegarde :</strong>
+        <div>- Serveur de sauvegarde (Veeam / Proxmox Backup) et NAS</div>
+        <div>- Sauvegarde des bases métiers, des justificatifs et des droits d'accès, testée par des restaurations régulières</div>
     </li>
 
-    <li><strong>Documentation produite :</strong>
+    <li><strong>Documents produits :</strong>
         <div>- Cahier des charges</div>
-        <div>- Schéma fonctionnel et schéma réseau</div>
-        <div>- Matrice de correspondance entre les exigences (F01 à F05, T01 à T04) et les solutions techniques</div>
+        <div>- Schéma fonctionnel</div>
+        <div>- Schéma réseau multisite</div>
+        <div>- Matrice de correspondance entre les exigences et les solutions techniques</div>
     </li>
-
-    <li><strong>Compétences mobilisées :</strong> virtualisation (Proxmox), Active Directory et SSO, VLAN et DMZ, pare-feu, VPN, Wi-Fi sécurisé, MariaDB / MySQL, Nextcloud, Postfix, Syslog, sauvegarde (Veeam, NAS), sécurité et cloisonnement des données</li>
     </ul>
         </div>
 
