@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <link rel="stylesheet" href="style">
-    <script async src="scripts/main.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-portfolio – Mary JOH, BTS SIO SISR</title>
     
     <style>
  
@@ -520,7 +519,7 @@ img {
         </p>
 
             <div style="display: flex; justify-content: center;">
-                <a class="btn-projet" href="Rapport_de_stage_JOH_Mary_pdf_1.pdf" target="_blank">Rapport de stage</a>
+                <a class="btn-projet" href="Rapport_de_stage_JOH_Mary_pdf_1.pdf" target="_blank" rel="noopener noreferrer">Rapport de stage</a>
             </div>
         </div>
 
@@ -541,7 +540,7 @@ img {
     <div id="Veille" class="section">
         <h3>Veille</h3>
         <div style="display: flex; justify-content: center;">
-            <a class="btn-projet" href="sujet-de-veille.pdf" target="_blank">Veille technologique</a>
+            <a class="btn-projet" href="sujet-de-veille.pdf" target="_blank" rel="noopener noreferrer">Veille technologique</a>
         </div>
     </div>
 
@@ -551,7 +550,7 @@ img {
 
         <h4>Administration système</h4>
         <ul>
-            <li><strong>Active Directory (Windows Server)</strong> — Déploiement d\'un domaine Active Directory : création d\'unités d\'organisation, gestion des utilisateurs, des groupes et des droits d\'accès, intégration des postes clients au domaine. <a href="installation_active_directory.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation Active Directory .PDF)</a></li>
+            <li><strong>Active Directory (Windows Server)</strong> — Déploiement d\'un domaine Active Directory : création d\'unités d\'organisation, gestion des utilisateurs, des groupes et des droits d\'accès, intégration des postes clients au domaine. <a href="installation_active_directory.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation Active Directory .PDF)</a></li>
             <li><strong>Masterisation de postes avec SCCM</strong> — Déploiement d\'images Windows en entreprise : purge de l\'ancien objet dans SCCM et Active Directory, démarrage PXE, déploiement de l\'image, forçage des stratégies de groupe avec <code>gpupdate /force</code>.</li>
             <li><strong>SMAX (Service Management)</strong> — Traitement des incidents et des demandes au sein d\'une équipe support de niveau 2 : prise en charge des tickets, mise à jour de l\'inventaire et traçabilité des interventions.</li>
             <li><strong>BIOS / UEFI</strong> — Diagnostic matériel de niveau poste : résolution d\'un problème d\'horloge lié à la pile CMOS, configuration des options de démarrage pour le boot réseau (PXE).</li>
@@ -560,18 +559,18 @@ img {
         <h4>Virtualisation et conteneurisation</h4>
         <ul>
             <li><strong>VirtualBox</strong> — Installation et configuration de machines virtuelles Windows client et serveur : configuration avancée en ligne de commande (VBoxManage), création de sous-réseaux virtuels.</li>
-            <li><strong>Proxmox VE</strong> — Création et administration de machines virtuelles Windows et Debian sur un hyperviseur de type bare-metal : gestion des stockages, des snapshots et de la console. <a href="installation_proxmox.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation Proxmox .PDF)</a></li>
-            <li><strong>Docker</strong> — Conteneurisation de l\'outil de gestion de parc GLPI : déploiement via Docker, gestion des volumes persistants et de la base de données associée. <a href="installation_docker.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation Docker .PDF)</a></li>
-            <li><strong>Linux (Ubuntu, Debian, Arch)</strong> — Installation de distributions variées et administration système : gestion des paquets, des services et des utilisateurs. <a href="installation_client_debian.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation client Debian .PDF)</a> <a href="pdf/installation_arch_linux.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation Arch Linux .PDF)</a></li>
-            <li><strong>Stack LAMP</strong> — Mise en place d\'un serveur web complet sous Linux : Apache2, MySQL/MariaDB et PHP, puis hébergement d\'un site WordPress dessus. <a href="installation_lamp.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation LAMP .PDF)</a> <a href="pdf/installation_wordpress.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation WordPress .PDF)</a></li>
+            <li><strong>Proxmox VE</strong> — Création et administration de machines virtuelles Windows et Debian sur un hyperviseur de type bare-metal : gestion des stockages, des snapshots et de la console. <a href="installation_proxmox.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation Proxmox .PDF)</a></li>
+            <li><strong>Docker</strong> — Conteneurisation de l\'outil de gestion de parc GLPI : déploiement via Docker, gestion des volumes persistants et de la base de données associée. <a href="installation_docker.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation Docker .PDF)</a></li>
+            <li><strong>Linux (Ubuntu, Debian, Arch)</strong> — Installation de distributions variées et administration système : gestion des paquets, des services et des utilisateurs. <a href="installation_client_debian.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation client Debian .PDF)</a> <a href="installation_arch_linux.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation Arch Linux .PDF)</a></li>
+            <li><strong>Stack LAMP</strong> — Mise en place d\'un serveur web complet sous Linux : Apache2, MySQL/MariaDB et PHP, puis hébergement d\'un site WordPress dessus. <a href="installation_lamp.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation LAMP .PDF)</a> <a href="installation_wordpress.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation WordPress .PDF)</a></li>
         </ul>
 
         <h4>Infrastructure et gestion de parc</h4>
         <ul>
-            <li><strong>pfSense</strong> — Installation et configuration d\'un pare-feu routeur : création des interfaces, règles de filtrage du trafic et traduction d\'adresses (NAT) pour segmenter un réseau. <a href="installation_pfsense.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation pfSense .PDF)</a></li>
-            <li><strong>GLPI</strong> — Déploiement de la solution de gestion des incidents et de l\'inventaire sur un serveur Ubuntu, avec configuration des entités et des tickets. <a href="installation_glpi.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation GLPI .PDF)</a></li>
-            <li><strong>OCS Inventory</strong> — Mise en place d\'un inventaire automatisé du parc : installation du serveur sur Debian puis déploiement des agents sur les postes, import des données via fichier SQL. <a href="installation_ocs_inventory.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation OCS Inventory .PDF)</a></li>
-            <li><strong>Zabbix</strong> — Installation d\'un serveur de supervision Zabbix 7.0 sur Ubuntu 24.04 : base de données MySQL, serveur Zabbix, interface web (Apache et PHP) et agent, puis configuration de la connexion à la base depuis l\'interface web. <a href="installation_zabbix.pdf" target="_blank" style="color: white; text-decoration: underline;">(Installation Zabbix .PDF)</a></li>
+            <li><strong>pfSense</strong> — Installation et configuration d\'un pare-feu routeur : création des interfaces, règles de filtrage du trafic et traduction d\'adresses (NAT) pour segmenter un réseau. <a href="installation_pfsense.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation pfSense .PDF)</a></li>
+            <li><strong>GLPI</strong> — Déploiement de la solution de gestion des incidents et de l\'inventaire sur un serveur Ubuntu, avec configuration des entités et des tickets. <a href="installation_glpi.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation GLPI .PDF)</a></li>
+            <li><strong>OCS Inventory</strong> — Mise en place d\'un inventaire automatisé du parc : installation du serveur sur Debian puis déploiement des agents sur les postes, import des données via fichier SQL. <a href="installation_ocs_inventory.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation OCS Inventory .PDF)</a></li>
+            <li><strong>Zabbix</strong> — Installation d\'un serveur de supervision Zabbix 7.0 sur Ubuntu 24.04 : base de données MySQL, serveur Zabbix, interface web (Apache et PHP) et agent, puis configuration de la connexion à la base depuis l\'interface web. <a href="installation_zabbix.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation Zabbix .PDF)</a></li>
             <li><strong>Cisco Packet Tracer</strong> — Conception et configuration d\'infrastructures réseau simulées : adressage IP, routage, VLAN et tests de connectivité (certifié Cisco Networking Academy).</li>
         </ul>
 
@@ -618,7 +617,7 @@ img {
         <div class="enhanced-certs"> 
         
             <div class="cert-card">
-                <a href="https://atelier-rgpd.cnil.fr/course/section.php?id=48" target="_blank" class="cert-link">
+                <a href="https://atelier-rgpd.cnil.fr/course/section.php?id=48" target="_blank" rel="noopener noreferrer" class="cert-link">
                     <h4>Module 1 : Le RGPD et ses notions clés</h4>
                     <img src="Screenshot 2025-12-10 at 10-41-10 Certificat - MODULE 1 _ LE RGPD ET SES NOTIONS CLÉS_Attestation du Module 1.pdf.png" alt="Certification RGPD">
                     <p>Attestation de suivi de l'initiative CNIL pour la protection des données.</p>
@@ -626,7 +625,7 @@ img {
             </div>
  
             <div class="cert-card">
-                <a href="https://www.credly.com/earner/dashboard" target="_blank" class="cert-link">
+                <a href="https://www.credly.com/earner/dashboard" target="_blank" rel="noopener noreferrer" class="cert-link">
                     <h4>Introduction à Packet Tracer</h4>
                     <img src="Screenshot 2025-12-10 at 11-58-57 Introduction_to_Packet_Tracer_certificate_maryjoh001colombes-gmail-com_4a1a32a6-660f-4924-8df1-f1a1ee43f2a2.pdf(1).png" alt="Certification Packet Tracer">
                     <p>Certification Cisco Networking Academy sur l'outil de simulation réseau.</p>
@@ -634,7 +633,7 @@ img {
             </div>
  
             <div class="cert-card">
-                <a href="https://atelier-rgpd.cnil.fr/course/section.php?id=11" target="_blank" class="cert-link">
+                <a href="https://atelier-rgpd.cnil.fr/course/section.php?id=11" target="_blank" rel="noopener noreferrer" class="cert-link">
                     <h4>Attestation de suivi divers</h4>
                     <img src="Screenshot 2025-12-10 at 12-06-01 Attestation de suivi - Attestation_de_suivi.pdf.png" alt="Autre Attestation">
                     <p>Attestation de suivi d'un module de formation complémentaire.</p>
@@ -642,7 +641,7 @@ img {
             </div>
  
             <div class="cert-card">
-                <a href="https://www.credly.com/badges/3d647f79-0a88-4a3c-8798-4acaed6c72f8" target="_blank" class="cert-link">
+                <a href="https://www.credly.com/badges/3d647f79-0a88-4a3c-8798-4acaed6c72f8" target="_blank" rel="noopener noreferrer" class="cert-link">
                     <h4>Networking Basics</h4>
                     <img src="Screenshot 2025-12-13 at 21-02-45 Networking_Basics_certificate_maryjoh001colombes-gmail-com_c74bc004-13de-448e-bd68-5b1afad804c8.pdf.png" alt="Certification Networking Basics">
                     <p>Certification Cisco Networking Academy sur les fondamentaux du réseau.</p>
@@ -695,7 +694,7 @@ img {
 
         <div class="projet-colonne">
         <p>Création d'un site pour un Papothé et chouchouthé</p>
-        <a class="btn-projet" href="https://sansikag.github.io/Projet-Laurine/" target="_blank">Papothé &amp; Chouchouthé</a>
+        <a class="btn-projet" href="https://sansikag.github.io/Projet-Laurine/" target="_blank" rel="noopener noreferrer">Papothé &amp; Chouchouthé</a>
         <ul>  
     <li><strong>Type de projet :</strong> Création d'un site web vitrine</li>
     <li><strong>Client :</strong> Laurine entrepreneure de l'institut de beauté</li>
@@ -726,7 +725,7 @@ img {
 
         <div class="projet-colonne">
         <p>Création d'un site e-commerce de maillots de foot : Maillot Pirate</p>
-        <a class="btn-projet" href="https://chaima951.github.io/site-foot/" target="_blank">Maillot Pirate</a>
+        <a class="btn-projet" href="https://chaima951.github.io/site-foot/" target="_blank" rel="noopener noreferrer">Maillot Pirate</a>
         <ul>
     <li><strong>Type de projet :</strong> Création d'un site web pour une boutique en ligne de maillots de foot (projet de groupe)</li>
     <li><strong>Équipe :</strong> Mary JOH, Chaima ABDELANINE, Sansika GHANAPRAGASAM</li>
@@ -766,7 +765,7 @@ img {
 
         <div class="projet-colonne">
         <p>Conception de l'infrastructure systèmes et réseaux de la mairie de Veau</p>
-        <a class="btn-projet" href="https://drive.google.com/drive/folders/1bY0ue_USGKu6D5BeqZarUK7PPe8qALiI?usp=sharing" target="_blank">Mairie de Veau</a>
+        <a class="btn-projet" href="https://drive.google.com/drive/folders/1bY0ue_USGKu6D5BeqZarUK7PPe8qALiI?usp=sharing" target="_blank" rel="noopener noreferrer">Mairie de Veau</a>
         <ul>
     <li><strong>Type de projet :</strong> Conception d'une infrastructure systèmes et réseaux pour une mairie</li>
     <li><strong>Client :</strong> Mairie de Veau (services sociaux : crèches, école maternelle, garderie, cantine commune)</li>
@@ -838,7 +837,7 @@ img {
  
      <hr class="separateur">
     <div id="cv" class="section" style="display: flex; justify-content: center; align-items: center;">
-        <a class="btn-projet" href="CV_2026-09-03_Mary_Joh-1.pdf" target="_blank">Mon CV</a>
+        <a class="btn-projet" href="CV_2026-09-03_Mary_Joh-1.pdf" target="_blank" rel="noopener noreferrer">Mon CV</a>
     </div>
     
     <hr class="separateur">
