@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>E-portfolio – Mary JOH, BTS SIO SISR</title>
+    <link rel="preload" href="art.jpg" as="image">
     
     <style>
  
-    body {
-      background: transparent;
-    }
-
       .photo-container {
       float: right;
       margin-left: 300px;
@@ -334,7 +331,6 @@ img {
     border-radius: 10px;
 }
 
-    html { background: #bcc7dc; }
     /* Fond : la peinture occupe tout l'écran et défile de haut en bas avec la page (--py = progression du défilement) */
     body::before {
       content: "";
@@ -352,24 +348,15 @@ img {
 .section { margin-bottom: 20px; }
 
 /* Compétences : mini colonne « Documentation » alignée sur chaque compétence */
-/* Grand trait noir continu entre Compétences et Documentation */
-#Compétence { position: relative; }
-#Compétence::before { content: ""; position: absolute; top: 15px; bottom: 15px; right: 221.5px; width: 5px; background: #000; border-radius: 3px; }
-.comp-titres { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 18px; }
-.comp-titres span { text-align: center; }
 .comp-entete, .comp-ligne { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 18px; }
-.comp-entete { font-weight: bold; font-size: 0.85em; text-transform: uppercase; letter-spacing: .06em; opacity: .85; padding-bottom: 6px; margin-bottom: 4px; }
+.comp-entete { font-weight: bold; font-size: 0.85em; text-transform: uppercase; letter-spacing: .06em; opacity: .85; border-bottom: 1px solid rgba(255,255,255,0.35); padding-bottom: 6px; margin-bottom: 4px; }
 .comp-entete span:last-child { padding-left: 10px; }
 .comp-ligne { align-items: start; }
-.comp-doc { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding-left: 4px; font-size: 0.85em; min-height: 1em; }
+.comp-doc { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; border-left: 1px solid rgba(255,255,255,0.35); padding-left: 10px; font-size: 0.85em; min-height: 1em; }
 .comp-doc a { color: white; text-decoration: none; border: 1px solid white; border-radius: 6px; padding: 4px 10px; background: rgba(0,0,0,0.35); }
 .comp-doc a:hover { background: white; color: black; }
 @media (max-width: 700px) {
   .comp-entete { display: none; }
-  .comp-titres { display: block; }
-  #Compétence::before { display: none; }
-  .comp-titres span:last-child { display: none; }
-  .comp-titres span:first-child::after { content: " et documentation"; }
   .comp-ligne { grid-template-columns: 1fr; gap: 6px; }
   .comp-doc { flex-direction: row; flex-wrap: wrap; border-left: none; padding-left: 0; }
 }
@@ -569,7 +556,9 @@ img {
 
     <hr class="separateur">
     <div id="Compétence" class="section">
-        <h3 class="comp-titres"><span>Compétences</span><span>Documentation</span></h3>
+        <h3>Compétences</h3>
+
+        <div class="comp-entete"><span>Compétence</span><span>Documentation</span></div>
 
         <h4>Administration système</h4>
         <ul>
@@ -619,9 +608,8 @@ img {
 
         <h4>Développement web et bases de données</h4>
         <ul>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Front-end (HTML, CSS, JavaScript)</strong> — Création de sites web responsive (site vitrine, e-commerce) : structuration sémantique, mise en page adaptative mobile/tablette/ordinateur et interactivité côté client.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Back-end et bases de données (PHP, MySQL, MariaDB)</strong> — Développement de pages dynamiques et manipulation de bases de données relationnelles (requêtes SQL, création de schémas).</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Python et algorithmie</strong> — Résolution de problèmes algorithmiques et automatisation de scripts simples.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Front-end (HTML, CSS, JavaScript)</strong> — Intégration web en HTML5 : structuration des pages (accueil, catalogue, contact, formulaire). Mise en forme CSS : thème sombre, charte graphique, composants d'interface, mise en page fluide. Interactivité côté client en JavaScript : comportements dynamiques et interactions utilisateur. Responsive design : media queries et mise en page adaptative mobile, tablette et ordinateur. Déploiement et hébergement statique via GitHub Pages. Environnement de développement : Visual Studio Code, Git et GitHub.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>PHP, MySQL et MariaDB</strong> — Administration d'un serveur LAMP : Apache2, PHP, MySQL et MariaDB. Installation et configuration de MySQL et MariaDB sous Linux (Debian, Ubuntu, Arch Linux). Déploiement d'applications web sur stack LAMP : WordPress, GLPI. Gestion d'une base de données relationnelle côté serveur : création de la base, connexion applicative, import de fichiers SQL. Conteneurisation d'applications avec bases de données via Docker (GLPI).</div><div class="comp-doc"></div></div></li>
         </ul>
 
         <h4>Gestion de projet</h4>
