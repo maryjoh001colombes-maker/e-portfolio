@@ -350,6 +350,29 @@ img {
 /* Espace vide entre les rubriques, sans ligne de séparation */
 .separateur { border: none; height: 0; margin: 0; }
 .section { margin-bottom: 20px; }
+
+/* Compétences : mini colonne « Documentation » alignée sur chaque compétence */
+/* Grand trait noir continu entre Compétences et Documentation */
+#Compétence { position: relative; }
+#Compétence::before { content: ""; position: absolute; top: 15px; bottom: 15px; right: 221.5px; width: 5px; background: #000; border-radius: 3px; }
+.comp-titres { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 18px; }
+.comp-titres span { text-align: center; }
+.comp-entete, .comp-ligne { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 18px; }
+.comp-entete { font-weight: bold; font-size: 0.85em; text-transform: uppercase; letter-spacing: .06em; opacity: .85; padding-bottom: 6px; margin-bottom: 4px; }
+.comp-entete span:last-child { padding-left: 10px; }
+.comp-ligne { align-items: start; }
+.comp-doc { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding-left: 4px; font-size: 0.85em; min-height: 1em; }
+.comp-doc a { color: white; text-decoration: none; border: 1px solid white; border-radius: 6px; padding: 4px 10px; background: rgba(0,0,0,0.35); }
+.comp-doc a:hover { background: white; color: black; }
+@media (max-width: 700px) {
+  .comp-entete { display: none; }
+  .comp-titres { display: block; }
+  #Compétence::before { display: none; }
+  .comp-titres span:last-child { display: none; }
+  .comp-titres span:first-child::after { content: " et documentation"; }
+  .comp-ligne { grid-template-columns: 1fr; gap: 6px; }
+  .comp-doc { flex-direction: row; flex-wrap: wrap; border-left: none; padding-left: 0; }
+}
 </style>
 </head>
 
@@ -546,70 +569,70 @@ img {
 
     <hr class="separateur">
     <div id="Compétence" class="section">
-        <h3>Compétences</h3>
+        <h3 class="comp-titres"><span>Compétences</span><span>Documentation</span></h3>
 
         <h4>Administration système</h4>
         <ul>
-            <li><strong>Active Directory (Windows Server)</strong> — Déploiement d\'un domaine Active Directory : création d\'unités d\'organisation, gestion des utilisateurs, des groupes et des droits d\'accès, intégration des postes clients au domaine. <a href="installation_active_directory.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation Active Directory .PDF)</a></li>
-            <li><strong>Masterisation de postes avec SCCM</strong> — Déploiement d\'images Windows en entreprise : purge de l\'ancien objet dans SCCM et Active Directory, démarrage PXE, déploiement de l\'image, forçage des stratégies de groupe avec <code>gpupdate /force</code>.</li>
-            <li><strong>SMAX (Service Management)</strong> — Traitement des incidents et des demandes au sein d\'une équipe support de niveau 2 : prise en charge des tickets, mise à jour de l\'inventaire et traçabilité des interventions.</li>
-            <li><strong>BIOS / UEFI</strong> — Diagnostic matériel de niveau poste : résolution d\'un problème d\'horloge lié à la pile CMOS, configuration des options de démarrage pour le boot réseau (PXE).</li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Active Directory (Windows Server)</strong> — Déploiement d'un domaine Active Directory : création d'unités d'organisation, gestion des utilisateurs, des groupes et des droits d'accès, intégration des postes clients au domaine.</div><div class="comp-doc"><a href="installation_active_directory.pdf" target="_blank" rel="noopener noreferrer">Installation Active Directory</a></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Masterisation de postes avec SCCM</strong> — Déploiement d'images Windows en entreprise : purge de l'ancien objet dans SCCM et Active Directory, démarrage PXE, déploiement de l'image, forçage des stratégies de groupe avec <code>gpupdate /force</code>.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>SMAX (Service Management)</strong> — Traitement des incidents et des demandes au sein d'une équipe support de niveau 2 : prise en charge des tickets, mise à jour de l'inventaire et traçabilité des interventions.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>BIOS / UEFI</strong> — Diagnostic matériel de niveau poste : résolution d'un problème d'horloge lié à la pile CMOS, configuration des options de démarrage pour le boot réseau (PXE).</div><div class="comp-doc"></div></div></li>
         </ul>
 
         <h4>Virtualisation et conteneurisation</h4>
         <ul>
-            <li><strong>VirtualBox</strong> — Installation et configuration de machines virtuelles Windows client et serveur : configuration avancée en ligne de commande (VBoxManage), création de sous-réseaux virtuels.</li>
-            <li><strong>Proxmox VE</strong> — Création et administration de machines virtuelles Windows et Debian sur un hyperviseur de type bare-metal : gestion des stockages, des snapshots et de la console. <a href="installation_proxmox.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation Proxmox .PDF)</a></li>
-            <li><strong>Docker</strong> — Conteneurisation de l\'outil de gestion de parc GLPI : déploiement via Docker, gestion des volumes persistants et de la base de données associée. <a href="installation_docker.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation Docker .PDF)</a></li>
-            <li><strong>Linux (Ubuntu, Debian, Arch)</strong> — Installation de distributions variées et administration système : gestion des paquets, des services et des utilisateurs. <a href="installation_client_debian.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation client Debian .PDF)</a> <a href="installation_arch_linux.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation Arch Linux .PDF)</a></li>
-            <li><strong>Stack LAMP</strong> — Mise en place d\'un serveur web complet sous Linux : Apache2, MySQL/MariaDB et PHP, puis hébergement d\'un site WordPress dessus. <a href="installation_lamp.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation LAMP .PDF)</a> <a href="installation_wordpress.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation WordPress .PDF)</a></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>VirtualBox</strong> — Installation et configuration de machines virtuelles Windows client et serveur : configuration avancée en ligne de commande (VBoxManage), création de sous-réseaux virtuels.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Proxmox VE</strong> — Création et administration de machines virtuelles Windows et Debian sur un hyperviseur de type bare-metal : gestion des stockages, des snapshots et de la console.</div><div class="comp-doc"><a href="installation_proxmox.pdf" target="_blank" rel="noopener noreferrer">Installation Proxmox</a></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Docker</strong> — Conteneurisation de l'outil de gestion de parc GLPI : déploiement via Docker, gestion des volumes persistants et de la base de données associée.</div><div class="comp-doc"><a href="installation_docker.pdf" target="_blank" rel="noopener noreferrer">Installation Docker</a></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Linux (Ubuntu, Debian, Arch)</strong> — Installation de distributions variées et administration système : gestion des paquets, des services et des utilisateurs.</div><div class="comp-doc"><a href="installation_client_debian.pdf" target="_blank" rel="noopener noreferrer">Installation client Debian</a><a href="installation_arch_linux.pdf" target="_blank" rel="noopener noreferrer">Installation Arch Linux</a></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Stack LAMP</strong> — Mise en place d'un serveur web complet sous Linux : Apache2, MySQL/MariaDB et PHP, puis hébergement d'un site WordPress dessus.</div><div class="comp-doc"><a href="installation_lamp.pdf" target="_blank" rel="noopener noreferrer">Installation LAMP</a><a href="installation_wordpress.pdf" target="_blank" rel="noopener noreferrer">Installation WordPress</a></div></div></li>
         </ul>
 
         <h4>Infrastructure et gestion de parc</h4>
         <ul>
-            <li><strong>pfSense</strong> — Installation et configuration d\'un pare-feu routeur : création des interfaces, règles de filtrage du trafic et traduction d\'adresses (NAT) pour segmenter un réseau. <a href="installation_pfsense.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation pfSense .PDF)</a></li>
-            <li><strong>GLPI</strong> — Déploiement de la solution de gestion des incidents et de l\'inventaire sur un serveur Ubuntu, avec configuration des entités et des tickets. <a href="installation_glpi.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation GLPI .PDF)</a></li>
-            <li><strong>OCS Inventory</strong> — Mise en place d\'un inventaire automatisé du parc : installation du serveur sur Debian puis déploiement des agents sur les postes, import des données via fichier SQL. <a href="installation_ocs_inventory.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation OCS Inventory .PDF)</a></li>
-            <li><strong>Zabbix</strong> — Installation d\'un serveur de supervision Zabbix 7.0 sur Ubuntu 24.04 : base de données MySQL, serveur Zabbix, interface web (Apache et PHP) et agent, puis configuration de la connexion à la base depuis l\'interface web. <a href="installation_zabbix.pdf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline;">(Installation Zabbix .PDF)</a></li>
-            <li><strong>Cisco Packet Tracer</strong> — Conception et configuration d\'infrastructures réseau simulées : adressage IP, routage, VLAN et tests de connectivité (certifié Cisco Networking Academy).</li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>pfSense</strong> — Installation et configuration d'un pare-feu routeur : création des interfaces, règles de filtrage du trafic et traduction d'adresses (NAT) pour segmenter un réseau.</div><div class="comp-doc"><a href="installation_pfsense.pdf" target="_blank" rel="noopener noreferrer">Installation pfSense</a></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>GLPI</strong> — Déploiement de la solution de gestion des incidents et de l'inventaire sur un serveur Ubuntu, avec configuration des entités et des tickets.</div><div class="comp-doc"><a href="installation_glpi.pdf" target="_blank" rel="noopener noreferrer">Installation GLPI</a></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>OCS Inventory</strong> — Mise en place d'un inventaire automatisé du parc : installation du serveur sur Debian puis déploiement des agents sur les postes, import des données via fichier SQL.</div><div class="comp-doc"><a href="installation_ocs_inventory.pdf" target="_blank" rel="noopener noreferrer">Installation OCS Inventory</a><a href="resolution_probleme_ocs.pdf" target="_blank" rel="noopener noreferrer">Résolution de problèmes OCS</a></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Zabbix</strong> — Installation d'un serveur de supervision Zabbix 7.0 sur Ubuntu 24.04 : base de données MySQL, serveur Zabbix, interface web (Apache et PHP) et agent, puis configuration de la connexion à la base depuis l'interface web.</div><div class="comp-doc"><a href="installation_zabbix.pdf" target="_blank" rel="noopener noreferrer">Installation Zabbix</a></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Cisco Packet Tracer</strong> — Conception et configuration d'infrastructures réseau simulées : adressage IP, routage, VLAN et tests de connectivité (certifié Cisco Networking Academy).</div><div class="comp-doc"></div></div></li>
         </ul>
 
         <h4>Réseau</h4>
         <ul>
-            <li><strong>Adressage IP et VLAN (IPAM)</strong> — Gestion du plan d\'adressage avec un outil IPAM : attribution d\'adresses IP statiques, association adresse MAC / VLAN et affectation d\'un nouveau poste à son VLAN sur le switch.</li>
-            <li><strong>Brassage et câblage</strong> — Brassage de prises réseau en baie et configuration du VLAN correspondant sur le switch, diagnostic physique avec testeur Fluke.</li>
-            <li><strong>Analyse de trafic (Wireshark)</strong> — Capture et analyse de trames réseau (ARP, DNS, TCP) pour diagnostiquer les pannes de connectivité.</li>
-            <li><strong>Diagnostic réseau</strong> — Méthodologie de résolution d\'incident : test de connectivité (<code>ping</code>, <code>ipconfig</code>), vérification dans l\'IPAM, contrôle du câblage et du port switch.</li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Adressage IP et VLAN (IPAM)</strong> — Gestion du plan d'adressage avec un outil IPAM : attribution d'adresses IP statiques, association adresse MAC / VLAN et affectation d'un nouveau poste à son VLAN sur le switch.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Brassage et câblage</strong> — Brassage de prises réseau en baie et configuration du VLAN correspondant sur le switch, diagnostic physique avec testeur Fluke.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Analyse de trafic (Wireshark)</strong> — Capture et analyse de trames réseau (ARP, DNS, TCP) pour diagnostiquer les pannes de connectivité.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Diagnostic réseau</strong> — Méthodologie de résolution d'incident : test de connectivité (<code>ping</code>, <code>ipconfig</code>), vérification dans l'IPAM, contrôle du câblage et du port switch.</div><div class="comp-doc"></div></div></li>
         </ul>
 
         <h4>Cybersécurité</h4>
         <ul>
-            <li><strong>Détection et réponse (Cortex XDR)</strong> — Intervention sur un poste suspect : isolement du poste du réseau, lancement d\'un scan antivirus avancé en coordination avec l\'équipe cybersécurité.</li>
-            <li><strong>Sécurisation des données</strong> — Effacement sécurisé de disques durs obsolètes avant recyclage, conformément aux exigences de protection des données (certification RGPD obtenue).</li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Détection et réponse (Cortex XDR)</strong> — Intervention sur un poste suspect : isolement du poste du réseau, lancement d'un scan antivirus avancé en coordination avec l'équipe cybersécurité.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Sécurisation des données</strong> — Effacement sécurisé de disques durs obsolètes avant recyclage, conformément aux exigences de protection des données (certification RGPD obtenue).</div><div class="comp-doc"></div></div></li>
         </ul>
 
         <h4>Lignes de commande</h4>
         <ul>
-            <li><strong>Bash (Linux)</strong> — Connaissance et utilisation des commandes de base en terminal : navigation dans l'arborescence, gestion des fichiers et des droits, gestion des paquets et des services.</li>
-            <li><strong>PowerShell (Windows)</strong> — Connaissance et utilisation des commandes de base : consultation de la configuration du poste et gestion des fichiers.</li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Bash (Linux)</strong> — Connaissance et utilisation des commandes de base en terminal : navigation dans l'arborescence, gestion des fichiers et des droits, gestion des paquets et des services.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>PowerShell (Windows)</strong> — Connaissance et utilisation des commandes de base : consultation de la configuration du poste et gestion des fichiers.</div><div class="comp-doc"></div></div></li>
         </ul>
 
         <h4>Développement web et bases de données</h4>
         <ul>
-            <li><strong>Front-end (HTML, CSS, JavaScript)</strong> — Création de sites web responsive (site vitrine, e-commerce) : structuration sémantique, mise en page adaptative mobile/tablette/ordinateur et interactivité côté client.</li>
-            <li><strong>Back-end et bases de données (PHP, MySQL, MariaDB)</strong> — Développement de pages dynamiques et manipulation de bases de données relationnelles (requêtes SQL, création de schémas).</li>
-            <li><strong>Python et algorithmie</strong> — Résolution de problèmes algorithmiques et automatisation de scripts simples.</li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Front-end (HTML, CSS, JavaScript)</strong> — Création de sites web responsive (site vitrine, e-commerce) : structuration sémantique, mise en page adaptative mobile/tablette/ordinateur et interactivité côté client.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Back-end et bases de données (PHP, MySQL, MariaDB)</strong> — Développement de pages dynamiques et manipulation de bases de données relationnelles (requêtes SQL, création de schémas).</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Python et algorithmie</strong> — Résolution de problèmes algorithmiques et automatisation de scripts simples.</div><div class="comp-doc"></div></div></li>
         </ul>
 
         <h4>Gestion de projet</h4>
         <ul>
-            <li><strong>Documentation projet</strong> — Rédaction des livrables attendus en mode projet : cahier des charges, cahier de tests, cahier de recettes et livrable final.</li>
-            <li><strong>Planification (diagramme de Gantt)</strong> — Découpage d\'un projet en tâches, répartition entre les membres de l\'équipe et suivi de l\'avancement avec GanttProject.</li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Documentation projet</strong> — Rédaction des livrables attendus en mode projet : cahier des charges, cahier de tests, cahier de recettes et livrable final.</div><div class="comp-doc"></div></div></li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Planification (diagramme de Gantt)</strong> — Découpage d'un projet en tâches, répartition entre les membres de l'équipe et suivi de l'avancement avec GanttProject.</div><div class="comp-doc"></div></div></li>
         </ul>
 
         <h4>Bureautique</h4>
         <ul>
-            <li><strong>Suite Microsoft Office et LibreOffice</strong> — Excel (tableaux croisés, formules), Word (documents structurés) et PowerPoint (présentations professionnelles), utilisés notamment pour les livrables de projet et le rapport de stage.</li>
+            <li><div class="comp-ligne"><div class="comp-texte"><strong>Suite Microsoft Office et LibreOffice</strong> — Excel (tableaux croisés, formules), Word (documents structurés) et PowerPoint (présentations professionnelles), utilisés notamment pour les livrables de projet et le rapport de stage.</div><div class="comp-doc"></div></div></li>
         </ul>
     </div><div id="Certifications" class="section">
         <h3>Certifications</h3>
