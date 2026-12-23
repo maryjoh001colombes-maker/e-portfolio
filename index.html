@@ -1,860 +1,592 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-portfolio – Mary JOH, BTS SIO SISR</title>
-    <link rel="preload" href="art.jpg" as="image">
-    
-    <style>
- 
-      .photo-container {
-      float: right;
-      margin-left: 300px;
-      margin-bottom: 100px;
-      padding-top: 100px;
-      width: 10%;
-      height: 100px;
-    }
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>E-portfolio – Mary JOH, BTS SIO SISR</title>
+        <link rel="preload" href="art.jpg" as="image">
 
-    p, strong, li, ul, h1, h3, h4, body {
-      font-style: italic;
-      color: white;
-    }
-
-    h1 {
-    width: 600%;
-    margin: 0 auto 100px auto;
-    max-width: 600px;
-    text-align: center;
-    height: 600%;
-    padding-top: 110px;
-    color: black;
-    font-size: 60px; /* Taille du titre E-Portfolio */
-    }
-
-    body, nav {
-      color: white;
-    }
-      
-    nav > ul {
-      display: flex;
-      justify-content: space-evenly;
-      flex-wrap: nowrap;
-      align-items: center;
-      padding-inline-start: 0;
-      margin-block: 0;
-      height: 100%;
-      width: 100%;
-    }
-
-    nav > ul > li {
-      color: white;
-      margin: 0 0.4rem;
-      padding: 0.3rem;
-      display: block;
-      font-size: 0.85rem;
-      white-space: nowrap;
-    }
-
-    nav > ul > li:hover {
-      background-color: black;
-      color: white;
-      cursor: pointer;
-    }
-
-    li > a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    main {
-      padding-top: 55px;
-    }
-
-    .Présentation {
-      padding: 10px 0 0 5px;
-    }
-
-    .header {
-      width: 100%;
-      height: 50px;
-      background-color: rgb(0, 0, 0);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-  .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1000;
-  }
-
-    nav {
-      width: 100%;
-      max-width: 1100px;
-      height: 50px;
-    }
-
-    .separateur {
-    border: none;
-    border-top: 2px solid #ccc;
-    margin: 20px 0;
+        <style>
+/* ===== Base ===== */
+/* Texte : italique et blanc */
+body, h1, h3, h4, p, ul, li, strong { font-style: italic; color: white; }
+/* Espace sous le menu fixe */
+main { padding-top: 55px; }
+/* Grand titre E-Portfolio */
+h1 { max-width: 600px; margin: 0 auto 100px; padding-top: 110px; text-align: center; color: black; font-size: 60px; }
+/* Fond : l'image défile avec la page (--py = progression du défilement) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url('art.jpg') no-repeat center var(--py, 0%) / cover;
 }
 
-.section {
-    background-color: rgba(0, 0, 0, 0.7);
-    padding: 15px;
-    border-radius: 5px;
-    margin-bottom: 20px;
-    max-width: 1000px;
-    width: 90%;
-    margin-left: auto;
-    margin-right: auto;
-}
-.section > h3 {
-    text-align: center;
-}
+/* ===== Menu ===== */
+.header { position: fixed; top: 0; left: 0; z-index: 1000; display: flex; justify-content: center; align-items: center; width: 100%; height: 50px; background: black; }
+nav { width: 100%; max-width: 1100px; height: 50px; }
+nav > ul { display: flex; justify-content: space-evenly; align-items: center; width: 100%; height: 100%; margin: 0; padding: 0; }
+nav li { display: block; margin: 0 0.4rem; padding: 0.3rem; font-size: 0.85rem; white-space: nowrap; }
+nav li:hover { background: black; cursor: pointer; }
+li > a { color: inherit; text-decoration: none; }
 
-img {
-  width: 250px;
-  height: 250px;
-}
+/* ===== Rubriques ===== */
+/* Fond noir transparent de chaque rubrique */
+.section { width: 90%; max-width: 1000px; margin: 0 auto 20px; padding: 15px; border-radius: 5px; background: rgba(0, 0, 0, 0.7); }
+.section > h3 { text-align: center; }
+/* Centre le bouton (CV, Contact) */
+.section-centree { display: flex; justify-content: center; }
+/* Blocs et flèches du parcours */
+.parcours-item { margin-bottom: 10px; padding: 15px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); text-align: center; }
+.fleche { margin: 10px 0; text-align: center; font-size: 30px; color: white; }
 
-.section img {
-    width: 600px;
-    height: 600px;
-    border-radius: 5px;
-}
+/* ===== Boutons ===== */
+/* Boutons (et leur effet au survol) */
+.btn-projet { display: inline-block; padding: 4px 14px; border: 2px solid white; border-radius: 999px; background: black; color: white; font-family: inherit; font-size: 0.8rem; font-weight: bold; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+.btn-projet:hover { background: white; color: black; }
 
-/* Style pour le parcours chronologique */
-.parcours-item {
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 15px;
-    border-radius: 5px;
-    margin-bottom: 10px;
-    text-align: center;
-}
+/* ===== Colonnes défilantes (projets, certifications, tableau) ===== */
+/* Rangées qui défilent sur le côté, et leur barre de défilement */
+.projets-grille, .tableau-grille { display: flex; align-items: stretch; overflow-x: auto; overflow-y: hidden; padding-bottom: 12px; scrollbar-color: white black; }
+.projets-grille { margin-top: 10px; }
+.projets-grille::-webkit-scrollbar, .tableau-grille::-webkit-scrollbar { height: 14px; }
+.projets-grille::-webkit-scrollbar-thumb, .tableau-grille::-webkit-scrollbar-thumb { background: white; border-radius: 10px; }
+.projets-grille::-webkit-scrollbar-track, .tableau-grille::-webkit-scrollbar-track { background: black; border-radius: 10px; }
+/* Fond des colonnes et trait noir entre elles */
+.projet-colonne, .tableau-colonne { box-sizing: border-box; padding: 12px 16px; background: rgba(255, 255, 255, 0.12); }
+.projet-colonne + .projet-colonne, .tableau-colonne + .tableau-colonne { border-left: 8px solid black; }
+/* Colonnes des projets et des stages */
+.projet-colonne { flex: 0 0 380px; font-size: 0.9rem; overflow-wrap: anywhere; }
+.projet-colonne ul { padding-left: 18px; }
+.stages-grille { flex-wrap: wrap; overflow-x: visible; }
+.stages-grille .projet-colonne { flex: 1 1 0; }
+.centrer { display: flex; justify-content: center; }
 
-.fleche {
-    text-align: center;
-    font-size: 30px;
-    color: white;
-    margin: 10px 0;
-}
+/* ===== CADRES PDF ===== */
+/* Tableau de synthèse et fiche : largeur des deux colonnes (leur hauteur : height="800px" dans le HTML) */
+.tableau-colonne { flex: 0 0 640px; }
 
-.contact-section {
-    width: 100%;
-    margin: 0 auto 100px auto;
-    max-width: 400px;
-    text-align: left;
-    height: 100%;
-    padding-top: 110px;
-    margin-left: 5px;
-    }
+/* >>> LARGEUR des cadres de certification : changer 350px <<< */
+.tableau-colonne.cert-colonne { flex-basis: min(350px, 100%); }
 
-    .Projets {
-    width: 100%;
-    margin: 0 auto 100px auto;
-    max-width: 400px;
-    text-align: left;
-    height: 100%;
-    padding-bottom: 100px;
-    margin-left: 5px;
-    }
+/* >>> LONGUEUR (hauteur) des PDF de certification : changer 265px <<< */
+.cert-colonne embed { height: 265px; }
 
-    .tableau-de-synthèse {
-    width: 100%;
-    margin: 0 auto 100px auto;
-    max-width: 400px;
-    text-align: left;
-    height: 100%;
-    padding-bottom: 10px;
-    margin-left: 5px;
-    }
+/* Empile le titre au-dessus du PDF */
+.cert-colonne { display: flex; flex-direction: column; }
+/* Titre de chaque certificat : centré, avec la place de deux lignes */
+.cert-colonne p { display: flex; justify-content: center; align-items: center; min-height: 3.2em; margin: 0 0 8px; text-align: center; }
+/* Sous-titres : Cisco, CNIL, Club EBIOS */
+.cert-partie { margin: 18px 0 4px; font-size: 1.1em; }
 
-/* Nouveaux styles pour l'encadré défilant des certifications */
-.enhanced-certs {
-    display: flex; /* Permet d'aligner les cartes horizontalement */
-    overflow-x: auto; /* Active le défilement horizontal si le contenu dépasse */
-    padding: 15px 0; /* Espacement vertical */
-    gap: 20px; /* Espace entre chaque carte de certification */
-    /* Styles d'apparence de la boîte défilante (optionnel) */
-    background-color: rgba(255, 255, 255, 0.1); /* Fond légèrement visible */
-    border-radius: 5px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
- 
-/* Style de chaque carte de certification */
-.cert-card {
-    flex: 0 0 auto; /* Empêche les cartes de se compresser */
-    width: 280px; /* Largeur fixe de chaque carte */
-    background-color: rgba(0, 0, 0, 0.8); /* Fond sombre pour la carte */
-    padding: 10px;
-    border-radius: 5px;
-    text-align: center;
-    border: 1px solid white; /* Bordure blanche pour délimiter la carte */
-}
- 
-/* Règle pour l'ancre qui entoure la carte */
-.cert-link {
-    text-decoration: none; /* Enlève la décoration de lien par défaut */
-    color: inherit; /* Utilise la couleur du texte parent (blanc) */
-    display: block; /* Important pour que l'ancre englobe toute la carte */
-}
- 
-/* Effet de survol sur la carte */
-.cert-card:hover {
-    background-color: rgba(255, 255, 255, 0.2); /* Changement de couleur au survol */
-    transform: translateY(-5px); /* Léger déplacement vers le haut */
-    transition: all 0.3s ease; /* Animation fluide */
-    cursor: pointer;
-}
- 
-/* Ajustement pour les images dans les cartes de certification */
-.cert-card img {
-    width: 100%; /* L'image prend toute la largeur de la carte */
-    height: auto; /* Conserve les proportions de l'image */
-    max-height: 200px; /* Limite la hauteur pour le défilement */
-    object-fit: cover; /* Assure que l'image couvre la zone sans distorsion */
-    margin-bottom: 10px;
-}
- 
-/* Style de la barre de défilement (pour les navigateurs basés sur Webkit) */
-.enhanced-certs::-webkit-scrollbar {
-    height: 8px; /* Hauteur de la barre de défilement horizontale */
-}
- 
-.enhanced-certs::-webkit-scrollbar-thumb {
-    background: #ffffff50; /* Couleur du curseur de défilement (blanc transparent) */
-    border-radius: 10px;
-}
- 
-.enhanced-certs::-webkit-scrollbar-track {
-    background: #00000050; /* Couleur de la piste de défilement (noir transparent) */
-}
-
-/* Petits boutons des sites de la rubrique Projets */
-.btn-projet {
-    display: inline-block;
-    padding: 4px 14px;
-    background-color: #000;
-    color: #fff;
-    border: 2px solid #fff;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 0.8rem;
-    font-weight: bold;
-    font-style: normal;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    text-transform: uppercase;
-}
-.btn-projet:hover {
-    background-color: #fff;
-    color: #000;
-}
-
-/* Projets côte à côte avec défilement sur le côté, séparés par une ligne noire épaisse */
-.projets-grille {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    overflow-x: auto;
-    overflow-y: hidden;
-    margin-top: 10px;
-    padding-bottom: 12px;
-    -webkit-overflow-scrolling: touch;
-}
-.projet-colonne {
-    flex: 0 0 380px;
-    width: 380px;
-    box-sizing: border-box;
-    padding: 12px 16px;
-    background-color: rgba(255, 255, 255, 0.12);
-    overflow-wrap: anywhere;
-    font-size: 0.9rem;
-}
-.projet-colonne + .projet-colonne {
-    border-left: 8px solid #000;
-}
-.projet-colonne ul {
-    padding-left: 18px;
-}
-.projets-grille::-webkit-scrollbar {
-    height: 14px;
-}
-.projets-grille::-webkit-scrollbar-thumb {
-    background: #fff;
-    border-radius: 10px;
-}
-.projets-grille::-webkit-scrollbar-track {
-    background: #000;
-    border-radius: 10px;
-}
-.projets-grille {
-    scrollbar-color: #fff #000;
-}
-
-/* Tableau de synthèse et réalisation professionnelle côte à côte, défilement sur le côté */
-.tableau-grille {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-bottom: 12px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-color: #fff #000;
-}
-.tableau-colonne {
-    flex: 0 0 640px;
-    width: 640px;
-    box-sizing: border-box;
-    padding: 12px 16px;
-    background-color: rgba(255, 255, 255, 0.12);
-}
-.tableau-colonne + .tableau-colonne {
-    border-left: 8px solid #000;
-}
-.tableau-grille::-webkit-scrollbar {
-    height: 14px;
-}
-.tableau-grille::-webkit-scrollbar-thumb {
-    background: #fff;
-    border-radius: 10px;
-}
-.tableau-grille::-webkit-scrollbar-track {
-    background: #000;
-    border-radius: 10px;
-}
-
-    /* Fond : la peinture occupe tout l'écran et défile de haut en bas avec la page (--py = progression du défilement) */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image: url('art.jpg');
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center var(--py, 0%);
-    }
-
-/* Espace vide entre les rubriques, sans ligne de séparation */
-.separateur { border: none; height: 0; margin: 0; }
-.section { margin-bottom: 20px; }
-
-/* Compétences : mini colonne « Documentation » alignée sur chaque compétence */
-/* Grand trait noir continu entre Compétences et Documentation */
-#Compétence { position: relative; }
-#Compétence::before { content: ""; position: absolute; top: 15px; bottom: 15px; right: 221.5px; width: 5px; background: #000; border-radius: 3px; }
-.comp-titres { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 18px; }
+/* ===== Compétences et documentation ===== */
+/* Trait noir et grille compétences / documentation */
+#Compétences { position: relative; }
+#Compétences::before { content: ""; position: absolute; top: 15px; bottom: 15px; right: 221.5px; width: 5px; border-radius: 3px; background: black; }
+.comp-titres, .comp-ligne { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 18px; }
 .comp-titres span { text-align: center; }
-.comp-entete, .comp-ligne { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 18px; }
-.comp-entete { font-weight: bold; font-size: 0.85em; text-transform: uppercase; letter-spacing: .06em; opacity: .85; padding-bottom: 6px; margin-bottom: 4px; }
-.comp-entete span:last-child { padding-left: 10px; }
 .comp-ligne { align-items: start; }
-.comp-doc { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding-left: 4px; font-size: 0.85em; min-height: 1em; }
-.comp-doc a { color: white; text-decoration: none; border: 1px solid white; border-radius: 6px; padding: 4px 10px; background: rgba(0,0,0,0.35); }
+.comp-doc { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-height: 1em; padding-left: 4px; font-size: 0.85em; }
+.comp-doc a { padding: 4px 10px; border: 1px solid white; border-radius: 6px; background: rgba(0, 0, 0, 0.35); color: white; text-decoration: none; }
 .comp-doc a:hover { background: white; color: black; }
+
+/* Petits écrans (téléphone) */
 @media (max-width: 700px) {
-  .comp-entete { display: none; }
-  .comp-titres { display: block; }
-  #Compétence::before { display: none; }
-  .comp-titres span:last-child { display: none; }
-  .comp-titres span:first-child::after { content: " et documentation"; }
-  .comp-ligne { grid-template-columns: 1fr; gap: 6px; }
-  .comp-doc { flex-direction: row; flex-wrap: wrap; border-left: none; padding-left: 0; }
+    #Compétences::before, .comp-titres span:last-child { display: none; }
+    .comp-titres { display: block; }
+    .comp-titres span:first-child::after { content: " et documentation"; }
+    .comp-ligne { grid-template-columns: 1fr; gap: 6px; }
+    .comp-doc { flex-direction: row; flex-wrap: wrap; padding-left: 0; }
 }
 </style>
-</head>
+    </head>
 
-<body>
+    <body>
 
-    <div class="header">
-        <nav>
-            <ul>
-                <li><a href="#Présentation">Présentation</a></li>
-                <li><a href="#Stages">Stages</a></li>
-                <li><a href="#Veille">Veille</a></li>
-                <li><a href="#Compétences">Compétences</a></li>
-                <li><a href="#Certifications">Certifications</a></li>
-                <li><a href="#Projets">Projets</a></li>
-                <li><a href="#tableau">Tableau de synthèse &amp; réalisation professionnelle</a></li>
-                <li><a href="#cv">CV</a></li>
-                <li><a href="#Contact">Contact</a></li>
-            </ul>
-        </nav>
-    </div>
-    
-    <main>
-    
-    <h1>E-Portfolio</h1>
-    
-    <hr class="separateur">
-    <div id="Présentation" class="section">
-        <h3>Présentation</h3>
-        
-        <h4>Le BTS SIO (Services Informatiques aux Organisations)</h4>
-        <p>
-            Le BTS SIO est une formation de niveau Bac+2 qui forme aux métiers de l'informatique. 
-            Il permet d'acquérir des compétences en développement, administration réseaux, cybersécurité et gestion de projets informatiques.
-            </p>
-        
-        <h4>L'option SISR (Solutions d'Infrastructure, Systèmes et Réseaux)</h4>
-        <p>
-            L'option SISR est orientée vers l'administration des systèmes et réseaux. Elle forme aux compétences suivantes : 
-            installation et configuration de serveurs, gestion de la sécurité informatique, administration de réseaux, 
-            et maintenance des infrastructures informatiques.
-            </p>
-        
-        <h4>Présentaion</h4>
-        <p>
-            Bonjour je m'appelle Mary JOH, j'ai 20 ans et je suis en BTS SIO, option SISR. 
-            Passionnée par l'informatique et les réseaux, je souhaite développer mes compétences dans l'administration système notament dans le domaine de la médecine et de la santé.
-            </p>
-        
-        <h4>Mon parcours</h4>
-        
-        <div class="parcours-item">
-            <strong>2023 à 2024</strong><br>
-            Obtention de mon Baccalauréat, option Gestion Finance avec mention bien au lycée Guy de Maupassant, Colombes (92700).  
-        </div>
-        
-        <div class="fleche">↓</div>
-        
-        <div class="parcours-item">
-            <strong>2024 à 2025 </strong><br>
-            Première année de Bachelor Universitaire de Technologie en Gestion de Entreprises et des Administrations à l'institut universitaire de technologie à l'université Sorbonne Pari Nord, Villetaneuse (93430).
-        </div>
-        
-        <div class="fleche">↓</div>
-        
-        <div class="parcours-item">
-            <strong>2025</strong><br>
-            Réorientation
+        <div class="header">
+            <nav>
+                <ul>
+                    <li><a href="#Présentation">Présentation</a></li>
+                    <li><a href="#Stages">Stages</a></li>
+                    <li><a href="#Veille">Veille</a></li>
+                    <li><a href="#Compétences">Compétences</a></li>
+                    <li><a href="#Certifications">Certifications</a></li>
+                    <li><a href="#Projets">Projets</a></li>
+                    <li><a href="#tableau">Tableau de synthèse &amp; réalisation professionnelle</a></li>
+                    <li><a href="#cv">CV</a></li>
+                    <li><a href="#Contact">Contact</a></li>
+                </ul>
+            </nav>
         </div>
 
-        <div class="fleche">↓</div>
+        <main>
 
-        <div class="parcours-item">
-            <strong>2025 à 2026</strong><br>
-            Première année de Brevet de technicien supérieur aux Services informatiques aux organisations option Solutions d'Infrastructure, Systèmes et Réseaux au lycée Turgot, Paris (75003)
-        </div>
-        
-        <div class="fleche">↓</div>
- 
-        <div class="parcours-item">
-            <strong>2026 à 2027</strong><br>
-            Deuxième année de Brevet de technicien supérieur aux Services informatiques aux organisations option Solutions d'Infrastructure, Systèmes et Réseaux au lycée Turgot, Paris (75003)
-        </div>
-        
-        </div>
-    
-    <hr class="separateur">
-    <div id="Stages" class="section">
-        <h3>Stages</h3>
+            <h1>E-Portfolio</h1>
 
-        <div class="projets-grille" style="flex-wrap: wrap; overflow-x: visible;">
+            <div id="Présentation" class="section">
+                <h3>Présentation</h3>
 
-        <div class="projet-colonne" style="flex: 1 1 0; width: auto;">
-            <p>Stage à l'hôpital Lariboisière (AP-HP) : administration réseau et système</p>
-            <ul>
-                <li><strong>Période :</strong> du 11 mai 2026 au 3 juillet 2026</li>
-                <li><strong>Lieu :</strong> hôpitaux Lariboisière et Fernand-Widal, Paris 10e</li>
-                <li><strong>Service :</strong> Direction des systèmes d'information, équipe poste de travail</li>
-                <li><strong>Mon rôle :</strong> technicienne en administration réseau et système, en coopération avec l'équipe poste de travail</li>
-            </ul>
-            <h4>L'organisation</h4>
-        <p>
-            L'hôpital Lariboisière est un établissement public de santé rattaché à l'AP-HP.
-            Les incidents sont traités sur trois niveaux : le support informatique par hotline (niveau 1),
-            les techniciens sur place ou à distance (niveau 2), puis l'ingénieur système et réseau
-            ou l'équipe cybersécurité pour les problèmes majeurs (niveau 3).
-        </p>
+                <h4>Le BTS SIO (Services Informatiques aux Organisations)</h4>
+                <p>
+                Le BTS SIO est une formation de niveau Bac+2 qui forme aux métiers de l'informatique.
+                Il permet d'acquérir des compétences en développement, administration réseaux, cybersécurité et gestion de projets informatiques.
+                </p>
 
-        <h4>Outils utilisés</h4>
-        <ul>
-            <li><strong>SMAX :</strong> gestion des tickets et de l'inventaire</li>
-            <li><strong>OCS Inventory :</strong> inventaire matériel et logiciel du parc</li>
-            <li><strong>IPAM :</strong> gestion des adresses IP, MAC et des VLAN</li>
-            <li><strong>Active Directory et SCCM :</strong> gestion des ordinateurs, des droits et déploiement des images Windows</li>
-            <li><strong>Cortex XDR :</strong> détection des menaces sur les postes</li>
-            <li><strong>Fluke (testeur réseau) et interface web des switchs :</strong> diagnostic et brassage</li>
-        </ul>
+                <h4>L'option SISR (Solutions d'Infrastructure, Systèmes et Réseaux)</h4>
+                <p>
+                L'option SISR est orientée vers l'administration des systèmes et réseaux. Elle forme aux compétences suivantes :
+                installation et configuration de serveurs, gestion de la sécurité informatique, administration de réseaux,
+                et maintenance des infrastructures informatiques.
+                </p>
 
-        <h4>Missions réalisées</h4>
+                <h4>Présentaion</h4>
+                <p>
+                Bonjour je m'appelle Mary JOH, j'ai 20 ans et je suis en BTS SIO, option SISR.
+                Passionnée par l'informatique et les réseaux, je souhaite développer mes compétences dans l'administration système notament dans le domaine de la médecine et de la santé.
+                </p>
 
-        <p><strong>Matériel</strong></p>
-        <ul>
-            <li>Changement de matériel (câbles, écrans) et installation de postes, dont un deuxième écran</li>
-            <li>Effacement sécurisé de disques durs obsolètes avant recyclage</li>
-            <li>Diagnostic d'un problème de date et d'heure lié à la pile du BIOS</li>
-        </ul>
+                <h4>Mon parcours</h4>
 
-        <p><strong>Système</strong></p>
-        <ul>
-            <li>Masterisation de postes : nettoyage de l'ancien nom dans SCCM et Active Directory, création du nouveau poste, boot réseau puis déploiement de l'image</li>
-            <li>Forcer l'installation des applications avec gpupdate /force</li>
-            <li>Prise à distance d'un PC et accès à son explorateur de fichiers pour transférer des archives</li>
-            <li>Préparation et inventaire d'un PC dans OCS Inventory et SMAX</li>
-        </ul>
+                <div class="parcours-item">
+                    <strong>2023 à 2024</strong><br>
+                    Obtention de mon Baccalauréat, option Gestion Finance avec mention bien au lycée Guy de Maupassant, Colombes (92700).
+                </div>
 
-        <p><strong>Réseau</strong></p>
-        <ul>
-            <li>Diagnostic d'un problème réseau (ping, IPAM, câblage, switch)</li>
-            <li>Attribution d'une adresse IP et d'un VLAN à un nouveau poste</li>
-            <li>Brassage d'une prise réseau et configuration du VLAN sur le switch</li>
-        </ul>
+                <div class="fleche">↓</div>
 
-        <p><strong>Imprimantes et applications</strong></p>
-        <ul>
-            <li>Installation, affectation et configuration d'imprimantes (bacs, adresses)</li>
-            <li>Archivage de mails Outlook sur le disque de l'ordinateur</li>
-            <li>Installation de l'application de scanner sur un poste de travail</li>
-        </ul>
+                <div class="parcours-item">
+                    <strong>2024 à 2025 </strong><br>
+                    Première année de Bachelor Universitaire de Technologie en Gestion de Entreprises et des Administrations à l'institut universitaire de technologie à l'université Sorbonne Pari Nord, Villetaneuse (93430).
+                </div>
 
-        <p><strong>Cybersécurité</strong></p>
-        <ul>
-            <li>Intervention sur un poste suspecté d'être infecté : déconnexion du réseau, isolement par l'équipe cybersécurité et lancement du scan Cortex XDR</li>
-        </ul>
+                <div class="fleche">↓</div>
 
-        <h4>Expériences supplémentaires</h4>
-        <ul>
-            <li>Visite d'une baie informatique et des salles serveurs (cuivre, fibre optique FTTO, onduleurs, climatisation)</li>
-            <li>Recherche d'un PC volé grâce au croisement des données de SMAX, IPAM et OCS Inventory</li>
-            <li>Présentation d'un exercice de cyberattaque organisé par la direction des services numériques</li>
-            <li>Suivi de la suppression des systèmes Windows obsolètes</li>
-        </ul>
+                <div class="parcours-item">
+                    <strong>2025</strong><br>
+                    Réorientation
+                </div>
 
-            <div style="display: flex; justify-content: center;">
-                <a class="btn-projet" href="Rapport_de_stage_JOH_Mary_pdf_1.pdf" target="_blank" rel="noopener noreferrer">Rapport de stage</a>
+                <div class="fleche">↓</div>
+
+                <div class="parcours-item">
+                    <strong>2025 à 2026</strong><br>
+                    Première année de Brevet de technicien supérieur aux Services informatiques aux organisations option Solutions d'Infrastructure, Systèmes et Réseaux au lycée Turgot, Paris (75003)
+                </div>
+
+                <div class="fleche">↓</div>
+
+                <div class="parcours-item">
+                    <strong>2026 à 2027</strong><br>
+                    Deuxième année de Brevet de technicien supérieur aux Services informatiques aux organisations option Solutions d'Infrastructure, Systèmes et Réseaux au lycée Turgot, Paris (75003)
+                </div>
+
             </div>
-        </div>
 
-        <div class="projet-colonne" style="flex: 1 1 0; width: auto;">
-            <p>Stage à l'hôpital Cochin et Cochin Port-Royal (AP-HP) : administration réseau</p>
-            <ul>
-                <li><strong>Période :</strong> du 30 novembre 2026 au 24 janvier 2027</li>
-                <li><strong>Lieu :</strong> hôpitaux Cochin et Cochin Port-Royal, Paris 14e</li>
-                <li><strong>Service :</strong> Direction des réseaux, équipe administration réseau</li>
-                <li><strong>Mon rôle :</strong> technicienne en administration réseau, enen coopération avec l'équipe administration réseau</li>
-            </ul>
-        </div>
+            <div id="Stages" class="section">
+                <h3>Stages</h3>
 
-        </div>
-    </div>
+                <div class="projets-grille stages-grille">
 
-    <hr class="separateur">
-    <div id="Veille" class="section">
-        <h3>Veille</h3>
-        <div style="display: flex; justify-content: center;">
-            <a class="btn-projet" href="sujet-de-veille.pdf" target="_blank" rel="noopener noreferrer">Veille technologique</a>
-        </div>
-    </div>
+                    <div class="projet-colonne">
+                        <p>Stage à l'hôpital Lariboisière (AP-HP) : administration réseau et système</p>
+                        <ul>
+                            <li><strong>Période :</strong> du 11 mai 2026 au 3 juillet 2026</li>
+                            <li><strong>Lieu :</strong> hôpitaux Lariboisière et Fernand-Widal, Paris 10e</li>
+                            <li><strong>Service :</strong> Direction des systèmes d'information, équipe poste de travail</li>
+                            <li><strong>Mon rôle :</strong> technicienne en administration réseau et système, en coopération avec l'équipe poste de travail</li>
+                        </ul>
+                        <h4>L'organisation</h4>
+                        <p>
+                        L'hôpital Lariboisière est un établissement public de santé rattaché à l'AP-HP.
+                        Les incidents sont traités sur trois niveaux : le support informatique par hotline (niveau 1),
+                        les techniciens sur place ou à distance (niveau 2), puis l'ingénieur système et réseau
+                        ou l'équipe cybersécurité pour les problèmes majeurs (niveau 3).
+                        </p>
 
-    <hr class="separateur">
-    <div id="Compétence" class="section">
-        <h3 class="comp-titres"><span>Compétences</span><span>Documentation</span></h3>
+                        <h4>Outils utilisés</h4>
+                        <ul>
+                            <li><strong>SMAX :</strong> gestion des tickets et de l'inventaire</li>
+                            <li><strong>OCS Inventory :</strong> inventaire matériel et logiciel du parc</li>
+                            <li><strong>IPAM :</strong> gestion des adresses IP, MAC et des VLAN</li>
+                            <li><strong>Active Directory et SCCM :</strong> gestion des ordinateurs, des droits et déploiement des images Windows</li>
+                            <li><strong>Cortex XDR :</strong> détection des menaces sur les postes</li>
+                            <li><strong>Fluke (testeur réseau) et interface web des switchs :</strong> diagnostic et brassage</li>
+                        </ul>
 
-        <h4>Administration système</h4>
-        <ul>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Active Directory (Windows Server)</strong> — Déploiement d'un domaine Active Directory : création d'unités d'organisation, gestion des utilisateurs, des groupes et des droits d'accès, intégration des postes clients au domaine.</div><div class="comp-doc"><a href="installation_active_directory.pdf" target="_blank" rel="noopener noreferrer">Installation Active Directory</a></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Masterisation de postes avec SCCM</strong> — Déploiement d'images Windows en entreprise : purge de l'ancien objet dans SCCM et Active Directory, démarrage PXE, déploiement de l'image, forçage des stratégies de groupe avec <code>gpupdate /force</code>.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>SMAX (Service Management)</strong> — Traitement des incidents et des demandes au sein d'une équipe support de niveau 2 : prise en charge des tickets, mise à jour de l'inventaire et traçabilité des interventions.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>BIOS / UEFI</strong> — Diagnostic matériel de niveau poste : résolution d'un problème d'horloge lié à la pile CMOS, configuration des options de démarrage pour le boot réseau (PXE).</div><div class="comp-doc"></div></div></li>
-        </ul>
+                        <h4>Missions réalisées</h4>
 
-        <h4>Virtualisation et conteneurisation</h4>
-        <ul>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>VirtualBox</strong> — Installation et configuration de machines virtuelles Windows client et serveur : configuration avancée en ligne de commande (VBoxManage), création de sous-réseaux virtuels.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Proxmox VE</strong> — Création et administration de machines virtuelles Windows et Debian sur un hyperviseur : gestion des stockages et de la console.</div><div class="comp-doc"><a href="installation_proxmox.pdf" target="_blank" rel="noopener noreferrer">Installation Proxmox</a></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Docker</strong> — Conteneurisation de l'outil de gestion de parc GLPI : déploiement via Docker et gestion de la base de données associée.</div><div class="comp-doc"><a href="installation_docker.pdf" target="_blank" rel="noopener noreferrer">Installation Docker</a></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Linux (Ubuntu, Debian, Arch)</strong> — Installation de distributions variées et administration système : gestion des paquets, des services et des utilisateurs.</div><div class="comp-doc"><a href="installation_client_debian.pdf" target="_blank" rel="noopener noreferrer">Installation client Debian</a><a href="installation_arch_linux.pdf" target="_blank" rel="noopener noreferrer">Installation Arch Linux</a></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Stack LAMP</strong> — Mise en place d'un serveur web complet sous Linux : Apache2, MySQL/MariaDB et PHP, puis hébergement d'un site WordPress dessus.</div><div class="comp-doc"><a href="installation_lamp.pdf" target="_blank" rel="noopener noreferrer">Installation LAMP</a><a href="installation_wordpress.pdf" target="_blank" rel="noopener noreferrer">Installation WordPress</a></div></div></li>
-        </ul>
+                        <p><strong>Matériel</strong></p>
+                        <ul>
+                            <li>Changement de matériel (câbles, écrans) et installation de postes, dont un deuxième écran</li>
+                            <li>Effacement sécurisé de disques durs obsolètes avant recyclage</li>
+                            <li>Diagnostic d'un problème de date et d'heure lié à la pile du BIOS</li>
+                        </ul>
 
-        <h4>Infrastructure et gestion de parc</h4>
-        <ul>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>pfSense</strong> — Installation et configuration d'un pare-feu routeur : Installation du paquet Suricata (système de détection et de prévention d'intrusion, IDS/IPS) pour analyser le trafic qui traverse le pare-feu.</div><div class="comp-doc"><a href="installation_pfsense.pdf" target="_blank" rel="noopener noreferrer">Installation pfSense</a></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>GLPI</strong> — Déploiement de la solution de gestion des incidents et de l'inventaire sur un serveur Ubuntu</div><div class="comp-doc"><a href="installation_glpi.pdf" target="_blank" rel="noopener noreferrer">Installation GLPI</a></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>OCS Inventory</strong> — Mise en place d'un inventaire automatisé du parc : installation du serveur sur Debian puis déploiement des agents sur les postes, import des données via fichier SQL.</div><div class="comp-doc"><a href="installation_ocs_inventory.pdf" target="_blank" rel="noopener noreferrer">Installation OCS Inventory</a><a href="resolution_probleme_ocs.pdf" target="_blank" rel="noopener noreferrer">Résolution de problèmes OCS</a></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Zabbix</strong> — Installation d'un serveur de supervision Zabbix 7.0 sur Ubuntu 24.04 : base de données MySQL, serveur Zabbix, interface web (Apache et PHP) et agent, puis configuration de la connexion à la base depuis l'interface web.</div><div class="comp-doc"><a href="installation_zabbix.pdf" target="_blank" rel="noopener noreferrer">Installation Zabbix</a></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Cisco Packet Tracer</strong> — Conception et configuration d'infrastructures réseau simulées : adressage IP, routage, VLAN et tests de connectivité (certifié Cisco Networking Academy).</div><div class="comp-doc"></div></div></li>
-        </ul>
+                        <p><strong>Système</strong></p>
+                        <ul>
+                            <li>Masterisation de postes : nettoyage de l'ancien nom dans SCCM et Active Directory, création du nouveau poste, boot réseau puis déploiement de l'image</li>
+                            <li>Forcer l'installation des applications avec gpupdate /force</li>
+                            <li>Prise à distance d'un PC et accès à son explorateur de fichiers pour transférer des archives</li>
+                            <li>Préparation et inventaire d'un PC dans OCS Inventory et SMAX</li>
+                        </ul>
 
-        <h4>Réseau</h4>
-        <ul>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Adressage IP et VLAN (IPAM)</strong> — Gestion du plan d'adressage avec un outil IPAM : attribution d'adresses IP statiques, association adresse MAC / VLAN et affectation d'un nouveau poste à son VLAN sur le switch.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Brassage et câblage</strong> — Brassage de prises réseau en baie et configuration du VLAN correspondant sur le switch, diagnostic physique avec testeur Fluke.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Analyse de trafic (Wireshark)</strong> — Capture et analyse de trames réseau (ARP, DNS, TCP) pour diagnostiquer les pannes de connectivité.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Diagnostic réseau</strong> — Méthodologie de résolution d'incident : test de connectivité (<code>ping</code>, <code>ipconfig</code>), vérification dans l'IPAM, contrôle du câblage et du port switch.</div><div class="comp-doc"></div></div></li>
-        </ul>
+                        <p><strong>Réseau</strong></p>
+                        <ul>
+                            <li>Diagnostic d'un problème réseau (ping, IPAM, câblage, switch)</li>
+                            <li>Attribution d'une adresse IP et d'un VLAN à un nouveau poste</li>
+                            <li>Brassage d'une prise réseau et configuration du VLAN sur le switch</li>
+                        </ul>
 
-        <h4>Cybersécurité</h4>
-        <ul>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Détection et réponse (Cortex XDR)</strong> — Intervention sur un poste suspect : isolement du poste du réseau, lancement d'un scan antivirus avancé en coordination avec l'équipe cybersécurité.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Sécurisation des données</strong> — Effacement sécurisé de disques durs obsolètes avant recyclage, conformément aux exigences de protection des données (certification RGPD obtenue).</div><div class="comp-doc"></div></div></li>
-        </ul>
+                        <p><strong>Imprimantes et applications</strong></p>
+                        <ul>
+                            <li>Installation, affectation et configuration d'imprimantes (bacs, adresses)</li>
+                            <li>Archivage de mails Outlook sur le disque de l'ordinateur</li>
+                            <li>Installation de l'application de scanner sur un poste de travail</li>
+                        </ul>
 
-        <h4>Lignes de commande</h4>
-        <ul>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Bash (Linux)</strong> — Connaissance et utilisation des commandes de base en terminal : navigation dans l'arborescence, gestion des fichiers et des droits, gestion des paquets et des services.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>PowerShell (Windows)</strong> — Connaissance et utilisation des commandes de base : consultation de la configuration du poste et gestion des fichiers.</div><div class="comp-doc"></div></div></li>
-        </ul>
+                        <p><strong>Cybersécurité</strong></p>
+                        <ul>
+                            <li>Intervention sur un poste suspecté d'être infecté : déconnexion du réseau, isolement par l'équipe cybersécurité et lancement du scan Cortex XDR</li>
+                        </ul>
 
-        <h4>Développement web et bases de données</h4>
-        <ul>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Création de sites web (HTML, CSS, JavaScript)</strong> — Réalisation de deux sites, un site vitrine et une boutique en ligne : écriture des pages en HTML, mise en forme et choix des couleurs en CSS, ajout d'animations et de boutons interactifs en JavaScript. Adaptation de l'affichage au mobile, à la tablette et à l'ordinateur. Mise en ligne du site avec GitHub Pages.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Serveur web et bases de données (PHP, MySQL, MariaDB)</strong> — Installation et configuration d'un serveur web sous Linux avec Apache, PHP et une base de données MySQL ou MariaDB. Mise en service de sites et d'applications comme WordPress et GLPI, avec création de la base et import des données. Déploiement de GLPI dans un conteneur Docker.</div><div class="comp-doc"></div></div></li>
-        </ul>
+                        <h4>Expériences supplémentaires</h4>
+                        <ul>
+                            <li>Visite d'une baie informatique et des salles serveurs (cuivre, fibre optique FTTO, onduleurs, climatisation)</li>
+                            <li>Recherche d'un PC volé grâce au croisement des données de SMAX, IPAM et OCS Inventory</li>
+                            <li>Présentation d'un exercice de cyberattaque organisé par la direction des services numériques</li>
+                            <li>Suivi de la suppression des systèmes Windows obsolètes</li>
+                        </ul>
 
-        <h4>Gestion de projet</h4>
-        <ul>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Documentation projet</strong> — Rédaction des livrables attendus en mode projet : cahier des charges, cahier de tests, cahier de recettes et livrable final.</div><div class="comp-doc"></div></div></li>
-            <li><div class="comp-ligne"><div class="comp-texte"><strong>Planification (diagramme de Gantt)</strong> — Découpage d'un projet en tâches, répartition entre les membres de l'équipe et suivi de l'avancement avec GanttProject.</div><div class="comp-doc"></div></div></li>
-        </ul>
+                        <div class="centrer">
+                            <a class="btn-projet" href="Rapport_de_stage_JOH_Mary_pdf_1.pdf" target="_blank" rel="noopener noreferrer">Rapport de stage</a>
+                        </div>
+                    </div>
 
-    </div><div id="Certifications" class="section">
-        <h3>Certifications</h3>
-        
-        <div class="enhanced-certs"> 
-        
-            <div class="cert-card">
-                <a href="https://atelier-rgpd.cnil.fr/course/section.php?id=48" target="_blank" rel="noopener noreferrer" class="cert-link">
-                    <h4>Module 1 : Le RGPD et ses notions clés</h4>
-                    <img src="Screenshot 2025-12-10 at 10-41-10 Certificat - MODULE 1 _ LE RGPD ET SES NOTIONS CLÉS_Attestation du Module 1.pdf.png" alt="Certification RGPD">
-                    <p>Attestation de suivi de l'initiative CNIL pour la protection des données.</p>
-                </a>
+                    <div class="projet-colonne">
+                        <p>Stage à l'hôpital Cochin et Cochin Port-Royal (AP-HP) : administration réseau</p>
+                        <ul>
+                            <li><strong>Période :</strong> du 30 novembre 2026 au 24 janvier 2027</li>
+                            <li><strong>Lieu :</strong> hôpitaux Cochin et Cochin Port-Royal, Paris 14e</li>
+                            <li><strong>Service :</strong> Direction des réseaux, équipe administration réseau</li>
+                            <li><strong>Mon rôle :</strong> technicienne en administration réseau, enen coopération avec l'équipe administration réseau</li>
+                        </ul>
+                    </div>
+
+                </div>
             </div>
- 
-            <div class="cert-card">
-                <a href="https://www.credly.com/earner/dashboard" target="_blank" rel="noopener noreferrer" class="cert-link">
-                    <h4>Introduction à Packet Tracer</h4>
-                    <img src="Screenshot 2025-12-10 at 11-58-57 Introduction_to_Packet_Tracer_certificate_maryjoh001colombes-gmail-com_4a1a32a6-660f-4924-8df1-f1a1ee43f2a2.pdf(1).png" alt="Certification Packet Tracer">
-                    <p>Certification Cisco Networking Academy sur l'outil de simulation réseau.</p>
-                </a>
+
+            <div id="Veille" class="section">
+                <h3>Veille</h3>
+                <div class="centrer">
+                    <a class="btn-projet" href="sujet-de-veille.pdf" target="_blank" rel="noopener noreferrer">Veille technologique</a>
+                </div>
             </div>
- 
-            <div class="cert-card">
-                <a href="https://atelier-rgpd.cnil.fr/course/section.php?id=11" target="_blank" rel="noopener noreferrer" class="cert-link">
-                    <h4>Attestation de suivi divers</h4>
-                    <img src="Screenshot 2025-12-10 at 12-06-01 Attestation de suivi - Attestation_de_suivi.pdf.png" alt="Autre Attestation">
-                    <p>Attestation de suivi d'un module de formation complémentaire.</p>
-                </a>
+
+            <div id="Compétences" class="section">
+                <h3 class="comp-titres"><span>Compétences</span><span>Documentation</span></h3>
+
+                <h4>Administration système</h4>
+                <ul>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Active Directory (Windows Server)</strong> — Déploiement d'un domaine Active Directory : création d'unités d'organisation, gestion des utilisateurs, des groupes et des droits d'accès, intégration des postes clients au domaine.</div><div class="comp-doc"><a href="installation_active_directory.pdf" target="_blank" rel="noopener noreferrer">Installation Active Directory</a></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Masterisation de postes avec SCCM</strong> — Déploiement d'images Windows en entreprise : purge de l'ancien objet dans SCCM et Active Directory, démarrage PXE, déploiement de l'image, forçage des stratégies de groupe avec <code>gpupdate /force</code>.</div><div class="comp-doc"></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>SMAX (Service Management)</strong> — Traitement des incidents et des demandes au sein d'une équipe support de niveau 2 : prise en charge des tickets, mise à jour de l'inventaire et traçabilité des interventions.</div><div class="comp-doc"></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>BIOS / UEFI</strong> — Diagnostic matériel de niveau poste : résolution d'un problème d'horloge lié à la pile CMOS, configuration des options de démarrage pour le boot réseau (PXE).</div><div class="comp-doc"></div></div></li>
+                </ul>
+
+                <h4>Virtualisation et conteneurisation</h4>
+                <ul>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>VirtualBox</strong> — Installation et configuration de machines virtuelles Windows client et serveur : configuration avancée en ligne de commande (VBoxManage), création de sous-réseaux virtuels.</div><div class="comp-doc"></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Proxmox VE</strong> — Création et administration de machines virtuelles Windows et Debian sur un hyperviseur : gestion des stockages et de la console.</div><div class="comp-doc"><a href="installation_proxmox.pdf" target="_blank" rel="noopener noreferrer">Installation Proxmox</a></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Docker</strong> — Conteneurisation de l'outil de gestion de parc GLPI : déploiement via Docker et gestion de la base de données associée.</div><div class="comp-doc"><a href="installation_docker.pdf" target="_blank" rel="noopener noreferrer">Installation Docker</a></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Linux (Ubuntu, Debian, Arch)</strong> — Installation de distributions variées et administration système : gestion des paquets, des services et des utilisateurs.</div><div class="comp-doc"><a href="installation_client_debian.pdf" target="_blank" rel="noopener noreferrer">Installation client Debian</a><a href="installation_arch_linux.pdf" target="_blank" rel="noopener noreferrer">Installation Arch Linux</a></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Stack LAMP</strong> — Mise en place d'un serveur web complet sous Linux : Apache2, MySQL/MariaDB et PHP, puis hébergement d'un site WordPress dessus.</div><div class="comp-doc"><a href="installation_lamp.pdf" target="_blank" rel="noopener noreferrer">Installation LAMP</a><a href="installation_wordpress.pdf" target="_blank" rel="noopener noreferrer">Installation WordPress</a></div></div></li>
+                </ul>
+
+                <h4>Infrastructure et gestion de parc</h4>
+                <ul>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>pfSense</strong> — Installation et configuration d'un pare-feu routeur : Installation du paquet Suricata (système de détection et de prévention d'intrusion, IDS/IPS) pour analyser le trafic qui traverse le pare-feu.</div><div class="comp-doc"><a href="installation_pfsense.pdf" target="_blank" rel="noopener noreferrer">Installation pfSense</a></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>GLPI</strong> — Déploiement de la solution de gestion des incidents et de l'inventaire sur un serveur Ubuntu</div><div class="comp-doc"><a href="installation_glpi.pdf" target="_blank" rel="noopener noreferrer">Installation GLPI</a></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>OCS Inventory</strong> — Mise en place d'un inventaire automatisé du parc : installation du serveur sur Debian puis déploiement des agents sur les postes, import des données via fichier SQL.</div><div class="comp-doc"><a href="installation_ocs_inventory.pdf" target="_blank" rel="noopener noreferrer">Installation OCS Inventory</a><a href="resolution_probleme_ocs.pdf" target="_blank" rel="noopener noreferrer">Résolution de problèmes OCS</a></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Zabbix</strong> — Installation d'un serveur de supervision Zabbix 7.0 sur Ubuntu 24.04 : base de données MySQL, serveur Zabbix, interface web (Apache et PHP) et agent, puis configuration de la connexion à la base depuis l'interface web.</div><div class="comp-doc"><a href="installation_zabbix.pdf" target="_blank" rel="noopener noreferrer">Installation Zabbix</a></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Cisco Packet Tracer</strong> — Conception et configuration d'infrastructures réseau simulées : adressage IP, routage, VLAN et tests de connectivité (certifié Cisco Networking Academy).</div><div class="comp-doc"></div></div></li>
+                </ul>
+
+                <h4>Réseau</h4>
+                <ul>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Adressage IP et VLAN (IPAM)</strong> — Gestion du plan d'adressage avec un outil IPAM : attribution d'adresses IP statiques, association adresse MAC / VLAN et affectation d'un nouveau poste à son VLAN sur le switch.</div><div class="comp-doc"></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Brassage et câblage</strong> — Brassage de prises réseau en baie et configuration du VLAN correspondant sur le switch, diagnostic physique avec testeur Fluke.</div><div class="comp-doc"></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Analyse de trafic (Wireshark)</strong> — Capture et analyse de trames réseau (ARP, DNS, TCP) pour diagnostiquer les pannes de connectivité.</div><div class="comp-doc"></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Diagnostic réseau</strong> — Méthodologie de résolution d'incident : test de connectivité (<code>ping</code>, <code>ipconfig</code>), vérification dans l'IPAM, contrôle du câblage et du port switch.</div><div class="comp-doc"></div></div></li>
+                </ul>
+
+                <h4>Cybersécurité</h4>
+                <ul>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Détection et réponse (Cortex XDR)</strong> — Intervention sur un poste suspect : isolement du poste du réseau, lancement d'un scan antivirus avancé en coordination avec l'équipe cybersécurité.</div><div class="comp-doc"></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Sécurisation des données</strong> — Effacement sécurisé de disques durs obsolètes avant recyclage, conformément aux exigences de protection des données (certification RGPD obtenue).</div><div class="comp-doc"></div></div></li>
+                </ul>
+
+                <h4>Lignes de commande</h4>
+                <ul>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Bash (Linux)</strong> — Connaissance et utilisation des commandes de base en terminal : navigation dans l'arborescence, gestion des fichiers et des droits, gestion des paquets et des services.</div><div class="comp-doc"></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>PowerShell (Windows)</strong> — Connaissance et utilisation des commandes de base : consultation de la configuration du poste et gestion des fichiers.</div><div class="comp-doc"></div></div></li>
+                </ul>
+
+                <h4>Développement web et bases de données</h4>
+                <ul>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Création de sites web (HTML, CSS, JavaScript)</strong> — Réalisation de deux sites, un site vitrine et une boutique en ligne : écriture des pages en HTML, mise en forme et choix des couleurs en CSS, ajout d'animations et de boutons interactifs en JavaScript. Adaptation de l'affichage au mobile, à la tablette et à l'ordinateur. Mise en ligne du site avec GitHub Pages.</div><div class="comp-doc"></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Serveur web et bases de données (PHP, MySQL, MariaDB)</strong> — Installation et configuration d'un serveur web sous Linux avec Apache, PHP et une base de données MySQL ou MariaDB. Mise en service de sites et d'applications comme WordPress et GLPI, avec création de la base et import des données. Déploiement de GLPI dans un conteneur Docker.</div><div class="comp-doc"></div></div></li>
+                </ul>
+
+                <h4>Gestion de projet</h4>
+                <ul>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Documentation projet</strong> — Rédaction des livrables attendus en mode projet : cahier des charges, cahier de tests, cahier de recettes et livrable final.</div><div class="comp-doc"></div></div></li>
+                    <li><div class="comp-ligne"><div class="comp-texte"><strong>Planification (diagramme de Gantt)</strong> — Découpage d'un projet en tâches, répartition entre les membres de l'équipe et suivi de l'avancement avec GanttProject.</div><div class="comp-doc"></div></div></li>
+                </ul>
+
+            </div><div id="Certifications" class="section">
+                <h3>Certifications</h3>
+                <h4 class="cert-partie">Cisco Packet Tracer</h4>
+                <div class="tableau-grille">
+                    <div class="tableau-colonne cert-colonne">
+                        <p><strong>Premiers pas avec Cisco Packet Tracer</strong></p>
+                        <embed src="Introduction_to_Packet_Tracer_certificate.pdf#page=1&view=Fit&toolbar=0&navpanes=0&scrollbar=0"
+                        type="application/pdf" width="100%" height="420px" />
+                    </div>
+                    <div class="tableau-colonne cert-colonne">
+                        <p><strong>Introduction to Packet Tracer Exam</strong></p>
+                        <embed src="Networking_Basics_certificate.pdf" type="application/pdf" width="100%" height="180px" />
+                    </div>
+                    <div class="tableau-colonne cert-colonne">
+                        <p><strong>Exploring Networking with Cisco Packet Tracer</strong></p>
+                        <embed src="Exploring_IoT_with_Cisco_Packet_Tracer_certificate.pdf" type="application/pdf" width="100%" height="180px" />
+                    </div>
+                    <div class="tableau-colonne cert-colonne">
+                        <p><strong>Exploring Internet of Things with Cisco Packet Tracer</strong></p>
+                        <embed src="Exploring_Networking_with_Cisco_Packet_Tracer_certificate.pdf" type="application/pdf" width="100%" height="180px" />
+                    </div>
+                    <div class="tableau-colonne cert-colonne">
+                        <p><strong>Networking Basics</strong></p>
+                        <embed src="Getting_Started_with_Cisco_Packet_Tracer_certificate.pdf" type="application/pdf" width="100%" height="180px" />
+                    </div>
+                </div>
+                <h4 class="cert-partie">Commission nationale de l'informatique et des libertés (CNIL)</h4>
+                <div class="tableau-grille">
+                    <div class="tableau-colonne cert-colonne">
+                        <p><strong>Module 1 : Le RGPD et ses notions clés</strong></p>
+                        <embed src="attestation de suivi module 1.pdf" type="application/pdf" width="100%" height="180px" />
+                    </div>
+                    <div class="tableau-colonne cert-colonne">
+                        <p><strong>Module 2 : Les principes de la protection des données</strong></p>
+                        <embed src="attestation de suivi module 2.pdf" type="application/pdf" width="100%" height="180px" />
+                    </div>
+                    <div class="tableau-colonne cert-colonne">
+                        <p><strong>Module 3 : Les responsabilités des acteurs</strong></p>
+                        <embed src="attestation de suivi module 3.pdf" type="application/pdf" width="100%" height="180px" />
+                    </div>
+                </div>
+                <h4 class="cert-partie">Club EBIOS</h4>
+                <div class="tableau-grille">
+                    <div class="tableau-colonne cert-colonne">
+                        <p><strong>Introduction à la méthode EBIOS Risk Manager</strong></p>
+                        <embed src="Certificat club ebios.pdf" type="application/pdf" width="100%" height="180px" />
+                    </div>
+                </div>
             </div>
- 
-            <div class="cert-card">
-                <a href="https://www.credly.com/badges/3d647f79-0a88-4a3c-8798-4acaed6c72f8" target="_blank" rel="noopener noreferrer" class="cert-link">
-                    <h4>Networking Basics</h4>
-                    <img src="Screenshot 2025-12-13 at 21-02-45 Networking_Basics_certificate_maryjoh001colombes-gmail-com_c74bc004-13de-448e-bd68-5b1afad804c8.pdf.png" alt="Certification Networking Basics">
-                    <p>Certification Cisco Networking Academy sur les fondamentaux du réseau.</p>
-                </a>
+
+            <div id="Projets" class="section">
+                <h3>Projets</h3>
+
+                <div class="projets-grille">
+
+                    <div class="projet-colonne">
+                        <p>Organisation de l'afterwork du Lycée Turgot</p>
+                        <ul>
+                            <li><strong>Type de projet :</strong> Afterwork au lycée Turgot</li>
+                            <li><strong>Date :</strong> Mardi 7 Octobre</li>
+                            <li><strong>Horaire :</strong> 17h30 – 21h00</li>
+                            <li><strong>Lieu :</strong> Salle polyvalente du lycée</li>
+                            <li><strong>Public visé :</strong> Étudiants, professeurs, professionnels du secteur informatique, anciens élèves</li>
+                            <li><strong>Participants estimés :</strong> Plus de 100 personnes</li>
+                            <li><strong>Budget :</strong> Environ 162 €</li>
+                            <li><strong>Objectifs :</strong> Développer ses compétences managériales et son réseau professionnel</li>
+
+                            <li><strong>Gestion de l'événement :</strong> Répartition des rôles entre les étudiants :
+                                <div>- Chef de projet (Djénéba) : Coordination générale, suivi du budget, relation avec la direction</div>
+                                <div>- Responsable restauration (Mary, Lina, Djénéba) : Commande et préparation de la nourriture/boissons</div>
+                                <div>- Responsable animation (Nuno) : Musique, ambiance</div>
+                                <div>- Responsable communication (Rayane, Célène, Waya, Ibtihel) : Affiches, invitations, annonces sur les réseaux internes</div>
+                                <div>- Responsable sécurité (Mathieu, Thomas)</div>
+                            </li>
+
+                            <li><strong>Gestion Logistique :</strong>
+                                <div>- 6 lots de 6 tables dispersées dans la salle</div>
+                                <div>- 5-6 tables pour le buffet</div>
+                                <div>- Matériel : Tables/chaises (prêt lycée), enceinte Bluetooth (prêt élève), vaisselle (prêt lycée), gobelets et serviettes (achat)</div>
+                            </li>
+
+                            <li><strong>Gestion du buffet : ( commande du buffet avec un budget d'environ 162 € et préparation du buffet durant l'évènement )</strong>
+                                <div>- Snacks salés : Chips, tortillas, guacamole</div>
+                                <div>- Snacks sucrés : Gâteaux, bonbons</div>
+                                <div>- Boissons : Thé glacé, Fanta, eau, jus de fruits</div>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <div class="projet-colonne">
+                        <p>Création d'un site pour un Papothé et chouchouthé</p>
+                        <a class="btn-projet" href="https://sansikag.github.io/Projet-Laurine/" target="_blank" rel="noopener noreferrer">Papothé &amp; Chouchouthé</a>
+                        <ul>
+                            <li><strong>Type de projet :</strong> Création d'un site web vitrine</li>
+                            <li><strong>Client :</strong> Laurine entrepreneure de l'institut de beauté</li>
+                            <li><strong>Objectif :</strong> Présenter les services et permettre la prise de contact</li>
+
+                            <li><strong>Technologies utilisées :</strong>
+                                <div>- HTML pour la structure</div>
+                                <div>- CSS pour le design</div>
+                                <div>- JavaScript pour l'interactivité</div>
+                                <div>- Visual studio code</div>
+                            </li>
+
+                            <li><strong>Étapes réalisées :</strong>
+                                <div>- Recueil des informations avec la cliente pour comprendre ses besoins (Whatsapp, Messages, Espace commun avec Google Drive)</div>
+                                <div>- Conception et développement du site web</div>
+                                <div>- Rencontre avec la cliente pour mieux comprendre et approfondire ses besoins au Lycée Le rebours</div>
+                                <div>- Mise en page responsive (adaptation mobile/tablette/ordinateur)</div>
+                            </li>
+
+                            <li><strong>Fonctionnalités du site :</strong>
+                                <div>- Page d'accueil avec présentation de l'institut</div>
+                                <div>- Page des boissons et tarifs</div>
+                                <div>- Page des prestations beautées et tarifs</div>
+                                <div>- Page de contact avec formulaire</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="projet-colonne">
+                        <p>Création d'un site e-commerce de maillots de foot : Maillot Pirate</p>
+                        <a class="btn-projet" href="https://chaima951.github.io/site-foot/" target="_blank" rel="noopener noreferrer">Maillot Pirate</a>
+                        <ul>
+                            <li><strong>Type de projet :</strong> Création d'un site web pour une boutique en ligne de maillots de foot (projet de groupe)</li>
+                            <li><strong>Équipe :</strong> Mary JOH, Chaima ABDELANINE, Sansika GHANAPRAGASAM</li>
+                            <li><strong>Période :</strong> du 4 au 21 novembre 2025</li>
+                            <li><strong>Budget :</strong> 0 €</li>
+                            <li><strong>Objectif :</strong> Présenter les maillots des différents clubs, améliorer la visibilité de la boutique et faciliter l'achat en ligne</li>
+                            <li><strong>Public visé :</strong> Supporters, passionnés de football et collectionneurs</li>
+
+                            <li><strong>Pages du site :</strong>
+                                <div>- Accueil : présentation de la boutique et logo</div>
+                                <div>- Clubs : maillots de tous les clubs avec photo et prix</div>
+                                <div>- Contact : lien vers la page Instagram de la boutique</div>
+                            </li>
+
+                            <li><strong>Design :</strong>
+                                <div>- Thème sombre, style moderne et minimaliste</div>
+                                <div>- Couleurs : bleu marine, bleu clair, rose bonbon et gris anthracite</div>
+                            </li>
+
+                            <li><strong>Outils utilisés :</strong>
+                                <div>- Visual Studio Code, HTML, CSS et JavaScript</div>
+                                <div>- GitHub (hébergement avec GitHub Pages)</div>
+                                <div>- Google Drive et Google Docs (travail en équipe), GanttProject, Excel</div>
+                            </li>
+
+                            <li><strong>Gestion de projet :</strong>
+                                <div>- Cahier des charges</div>
+                                <div>- Schéma d'infrastructure</div>
+                                <div>- Cahier des tests et cahier des recettes</div>
+                                <div>- Diagramme de Gantt (8 tâches, répartition des tâches entre les 3 membres)</div>
+                                <div>- Livrable</div>
+                            </li>
+
+                            <li><strong>Recette :</strong> la plupart des critères sont validés (pages, design, hébergement, contact). Restent à finaliser : le paiement en ligne, la zone des clubs, la mise en avant des nouveautés et les textes de présentation</li>
+                        </ul>
+                    </div>
+
+                    <div class="projet-colonne">
+                        <p>Conception de l'infrastructure systèmes et réseaux de la mairie de Veau</p>
+                        <a class="btn-projet" href="https://drive.google.com/drive/folders/1bY0ue_USGKu6D5BeqZarUK7PPe8qALiI?usp=sharing" target="_blank" rel="noopener noreferrer">Mairie de Veau</a>
+                        <ul>
+                            <li><strong>Type de projet :</strong> Conception d'une infrastructure systèmes et réseaux pour une mairie</li>
+                            <li><strong>Client :</strong> Mairie de Veau (services sociaux : crèches, école maternelle, garderie, cantine commune)</li>
+                            <li><strong>Équipe :</strong> Mary JOH, Chaima ABDELANINE, Sansika GHANAPRAGASAM</li>
+                            <li><strong>Période :</strong> Octobre 2026 à novembre 2026</li>
+                            <li><strong>Objectif :</strong> Relier la mairie et ses trois structures d'accueil dans un système d'information sécurisé : portail en ligne pour les familles, application métier pour les agents, cloisonnement des données sociales</li>
+
+                            <li><strong>Hébergement et virtualisation :</strong>
+                                <div>- Serveur de virtualisation (Proxmox / VMware) hébergeant les machines virtuelles : portail, application métier, base de données, Active Directory</div>
+                                <div>- Base de données centralisée (MariaDB / MySQL) et serveur de fichiers</div>
+                            </li>
+
+                            <li><strong>Services et applications :</strong>
+                                <div>- Portail familles : application web et serveur web (Nginx / Apache)</div>
+                                <div>- Application métier : inscriptions, accueil, cantine (Vue Cantine par date et par service)</div>
+                                <div>- Espace de suivi social : Nextcloud</div>
+                                <div>- Serveur de messagerie SMTP (Postfix) pour les notifications aux familles</div>
+                                <div>- GLPI : gestion du parc informatique et des tickets d'incident</div>
+                                <div>- SNMP : supervision des équipements réseau et des systèmes</div>
+                            </li>
+
+                            <li><strong>Comptes et droits d'accès :</strong>
+                                <div>- Active Directory (LDAP) : un compte individuel par agent</div>
+                                <div>- Authentification unique (SSO) : Keycloak / CAS</div>
+                                <div>- Droits attribués par rôle et par structure avec les groupes Active Directory</div>
+                                <div>- Traçabilité des accès avec un serveur de journaux (Syslog)</div>
+                            </li>
+
+                            <li><strong>Réseau et sécurité :</strong>
+                                <div>- Entrée depuis Internet : IPS puis pare-feu (pfSense / Stormshield)</div>
+                                <div>- Zone DMZ : Portail familles, Reverse Proxy, DNS, certificats et clés SSL (HTTPS)</div>
+                                <div>- Réseau interne de la mairie : routeur, switch principal, 20 postes, téléphones IP</div>
+                                <div>- VLAN et Wi-Fi avec deux réseaux séparés : VLAN Pro et VLAN Usager, isolé du réseau interne</div>
+                                <div>- Tunnels VPN (OpenVPN) entre la mairie, les crèches, l'école maternelle, la garderie et la cantine commune</div>
+                                <div>- VPN pour les accès distants des agents habilités</div>
+                            </li>
+
+                            <li><strong>Sauvegarde :</strong>
+                                <div>- Serveur de sauvegarde (Veeam / Proxmox Backup) et NAS</div>
+                                <div>- Sauvegarde des bases métiers, des justificatifs et des droits d'accès, testée par des restaurations régulières</div>
+                            </li>
+
+                            <li><strong>Documents produits :</strong>
+                                <div>- Cahier des charges</div>
+                                <div>- Schéma fonctionnel</div>
+                                <div>- Schéma réseau multisite</div>
+                                <div>- Matrice de correspondance entre les exigences et les solutions techniques</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
             </div>
-            
+
+            <div id="tableau" class="section">
+                <h3>Tableau de synthèse &amp; réalisation professionnelle</h3>
+                <div class="tableau-grille">
+                    <div class="tableau-colonne">
+                        <p><strong>Tableau de synthèse</strong></p>
+                        <embed src="Annexe-6-1-Tableau-Synthese-Epreuve-E4-BTS-SIO-2026-2027.pdf" type="application/pdf" width="100%" height="800px" />
+                    </div>
+                    <div class="tableau-colonne">
+                        <p><strong>Fiche réalisation professionnelle</strong></p>
+                        <embed src="E6-Situation-pro-n°1-modele.pdf" type="application/pdf" width="100%" height="800px" />
+                    </div>
+                </div>
             </div>
-    </div>
-    
-    <hr class="separateur">
-    <div id="Projets" class="section">
-        <h3>Projets</h3>
 
-        <div class="projets-grille">
-
-        <div class="projet-colonne">
-        <p>Organisation de l'afterwork du Lycée Turgot</p>
-        <ul>
-    <li><strong>Type de projet :</strong> Afterwork au lycée Turgot</li>
-    <li><strong>Date :</strong> Mardi 7 Octobre</li>
-    <li><strong>Horaire :</strong> 17h30 – 21h00</li>
-    <li><strong>Lieu :</strong> Salle polyvalente du lycée</li>
-    <li><strong>Public visé :</strong> Étudiants, professeurs, professionnels du secteur informatique, anciens élèves</li>
-    <li><strong>Participants estimés :</strong> Plus de 100 personnes</li>
-    <li><strong>Budget :</strong> Environ 162 €</li>
-    <li><strong>Objectifs :</strong> Développer ses compétences managériales et son réseau professionnel</li>
-    
-    <li><strong>Gestion de l'événement :</strong> Répartition des rôles entre les étudiants : 
-        <div>- Chef de projet (Djénéba) : Coordination générale, suivi du budget, relation avec la direction</div>
-        <div>- Responsable restauration (Mary, Lina, Djénéba) : Commande et préparation de la nourriture/boissons</div>
-        <div>- Responsable animation (Nuno) : Musique, ambiance</div>
-        <div>- Responsable communication (Rayane, Célène, Waya, Ibtihel) : Affiches, invitations, annonces sur les réseaux internes</div>
-        <div>- Responsable sécurité (Mathieu, Thomas)</div>
-    </li>
-    
-    <li><strong>Gestion Logistique :</strong>
-        <div>- 6 lots de 6 tables dispersées dans la salle</div>
-        <div>- 5-6 tables pour le buffet</div>
-        <div>- Matériel : Tables/chaises (prêt lycée), enceinte Bluetooth (prêt élève), vaisselle (prêt lycée), gobelets et serviettes (achat)</div>
-    </li>
-    
-    <li><strong>Gestion du buffet : ( commande du buffet avec un budget d'environ 162 € et préparation du buffet durand l'évènement )</strong>
-        <div>- Snacks salés : Chips, tortillas, guacamole</div>
-        <div>- Snacks sucrés : Gâteaux, bonbons</div>
-        <div>- Boissons : Thé glacé, Fanta, eau, jus de fruits</div>
-    </li>
-    
-    </ul>
-        </div>
-
-        <div class="projet-colonne">
-        <p>Création d'un site pour un Papothé et chouchouthé</p>
-        <a class="btn-projet" href="https://sansikag.github.io/Projet-Laurine/" target="_blank" rel="noopener noreferrer">Papothé &amp; Chouchouthé</a>
-        <ul>  
-    <li><strong>Type de projet :</strong> Création d'un site web vitrine</li>
-    <li><strong>Client :</strong> Laurine entrepreneure de l'institut de beauté</li>
-    <li><strong>Objectif :</strong> Présenter les services et permettre la prise de contact</li>
-    
-    <li><strong>Technologies utilisées :</strong>
-        <div>- HTML pour la structure</div>
-        <div>- CSS pour le design</div>
-        <div>- JavaScript pour l'interactivité</div>
-        <div>- Visual studio code</div>
-    </li>
-    
-    <li><strong>Étapes réalisées :</strong>
-        <div>- Recueil des informations avec la cliente pour comprendre ses besoins (Whatsapp, Messages, Espace commun avec Google Drive)</div>
-        <div>- Conception et développement du site web</div>
-        <div>- Rencontre avec la cliente pour mieux comprendre et approfondire ses besoins au Lycée Le rebours</div>
-        <div>- Mise en page responsive (adaptation mobile/tablette/ordinateur)</div>
-    </li>
-    
-    <li><strong>Fonctionnalités du site :</strong>
-        <div>- Page d'accueil avec présentation de l'institut</div>
-        <div>- Page des boissons et tarifs</div>
-        <div>- Page des prestations beautées et tarifs</div>
-        <div>- Page de contact avec formulaire</div>
-    </li>
-    </ul>
-        </div>
-
-        <div class="projet-colonne">
-        <p>Création d'un site e-commerce de maillots de foot : Maillot Pirate</p>
-        <a class="btn-projet" href="https://chaima951.github.io/site-foot/" target="_blank" rel="noopener noreferrer">Maillot Pirate</a>
-        <ul>
-    <li><strong>Type de projet :</strong> Création d'un site web pour une boutique en ligne de maillots de foot (projet de groupe)</li>
-    <li><strong>Équipe :</strong> Mary JOH, Chaima ABDELANINE, Sansika GHANAPRAGASAM</li>
-    <li><strong>Période :</strong> du 4 au 21 novembre 2025</li>
-    <li><strong>Budget :</strong> 0 €</li>
-    <li><strong>Objectif :</strong> Présenter les maillots des différents clubs, améliorer la visibilité de la boutique et faciliter l'achat en ligne</li>
-    <li><strong>Public visé :</strong> Supporters, passionnés de football et collectionneurs</li>
-
-    <li><strong>Pages du site :</strong>
-        <div>- Accueil : présentation de la boutique et logo</div>
-        <div>- Clubs : maillots de tous les clubs avec photo et prix</div>
-        <div>- Contact : lien vers la page Instagram de la boutique</div>
-    </li>
-
-    <li><strong>Design :</strong>
-        <div>- Thème sombre, style moderne et minimaliste</div>
-        <div>- Couleurs : bleu marine, bleu clair, rose bonbon et gris anthracite</div>
-    </li>
-
-    <li><strong>Outils utilisés :</strong>
-        <div>- Visual Studio Code, HTML, CSS et JavaScript</div>
-        <div>- GitHub (hébergement avec GitHub Pages)</div>
-        <div>- Google Drive et Google Docs (travail en équipe), GanttProject, Excel</div>
-    </li>
-
-    <li><strong>Gestion de projet :</strong>
-        <div>- Cahier des charges</div>
-        <div>- Schéma d'infrastructure</div>
-        <div>- Cahier des tests et cahier des recettes</div>
-        <div>- Diagramme de Gantt (8 tâches, répartition des tâches entre les 3 membres)</div>
-        <div>- Livrable</div>
-    </li>
-
-    <li><strong>Recette :</strong> la plupart des critères sont validés (pages, design, hébergement, contact). Restent à finaliser : le paiement en ligne, la zone des clubs, la mise en avant des nouveautés et les textes de présentation</li>
-    </ul>
-        </div>
-
-        <div class="projet-colonne">
-        <p>Conception de l'infrastructure systèmes et réseaux de la mairie de Veau</p>
-        <a class="btn-projet" href="https://drive.google.com/drive/folders/1bY0ue_USGKu6D5BeqZarUK7PPe8qALiI?usp=sharing" target="_blank" rel="noopener noreferrer">Mairie de Veau</a>
-        <ul>
-    <li><strong>Type de projet :</strong> Conception d'une infrastructure systèmes et réseaux pour une mairie</li>
-    <li><strong>Client :</strong> Mairie de Veau (services sociaux : crèches, école maternelle, garderie, cantine commune)</li>
-    <li><strong>Équipe :</strong> Mary JOH, Chaima ABDELANINE, Sansika GHANAPRAGASAM</li>
-    <li><strong>Période :</strong> Octobre 2026 à novembre 2026</li>
-    <li><strong>Objectif :</strong> Relier la mairie et ses trois structures d'accueil dans un système d'information sécurisé : portail en ligne pour les familles, application métier pour les agents, cloisonnement des données sociales</li>
-
-    <li><strong>Hébergement et virtualisation :</strong>
-        <div>- Serveur de virtualisation (Proxmox / VMware) hébergeant les machines virtuelles : portail, application métier, base de données, Active Directory</div>
-        <div>- Base de données centralisée (MariaDB / MySQL) et serveur de fichiers</div>
-    </li>
-
-    <li><strong>Services et applications :</strong>
-        <div>- Portail familles : application web et serveur web (Nginx / Apache)</div>
-        <div>- Application métier : inscriptions, accueil, cantine (Vue Cantine par date et par service)</div>
-        <div>- Espace de suivi social : Nextcloud</div>
-        <div>- Serveur de messagerie SMTP (Postfix) pour les notifications aux familles</div>
-        <div>- GLPI : gestion du parc informatique et des tickets d'incident</div>
-        <div>- SNMP : supervision des équipements réseau et des systèmes</div>
-    </li>
-
-    <li><strong>Comptes et droits d'accès :</strong>
-        <div>- Active Directory (LDAP) : un compte individuel par agent</div>
-        <div>- Authentification unique (SSO) : Keycloak / CAS</div>
-        <div>- Droits attribués par rôle et par structure avec les groupes Active Directory</div>
-        <div>- Traçabilité des accès avec un serveur de journaux (Syslog)</div>
-    </li>
-
-    <li><strong>Réseau et sécurité :</strong>
-        <div>- Entrée depuis Internet : IPS puis pare-feu (pfSense / Stormshield)</div>
-        <div>- Zone DMZ : Portail familles, Reverse Proxy, DNS, certificats et clés SSL (HTTPS)</div>
-        <div>- Réseau interne de la mairie : routeur, switch principal, 20 postes, téléphones IP</div>
-        <div>- VLAN et Wi-Fi avec deux réseaux séparés : VLAN Pro et VLAN Usager, isolé du réseau interne</div>
-        <div>- Tunnels VPN (OpenVPN) entre la mairie, les crèches, l'école maternelle, la garderie et la cantine commune</div>
-        <div>- VPN pour les accès distants des agents habilités</div>
-    </li>
-
-    <li><strong>Sauvegarde :</strong>
-        <div>- Serveur de sauvegarde (Veeam / Proxmox Backup) et NAS</div>
-        <div>- Sauvegarde des bases métiers, des justificatifs et des droits d'accès, testée par des restaurations régulières</div>
-    </li>
-
-    <li><strong>Documents produits :</strong>
-        <div>- Cahier des charges</div>
-        <div>- Schéma fonctionnel</div>
-        <div>- Schéma réseau multisite</div>
-        <div>- Matrice de correspondance entre les exigences et les solutions techniques</div>
-    </li>
-    </ul>
-        </div>
-
-        </div>
-    </div>
-    
-    <hr class="separateur">
-    <div id="tableau" class="section">
-        <h3>Tableau de synthèse &amp; réalisation professionnelle</h3>
-        <div class="tableau-grille">
-            <div class="tableau-colonne">
-                <p><strong>Tableau de synthèse</strong></p>
-                <embed src="Annexe-6-1-Tableau-Synthese-Epreuve-E4-BTS-SIO-2026-2027.pdf" type="application/pdf" width="100%" height="800px" />
+            <div id="cv" class="section section-centree">
+                <a class="btn-projet" href="CV_2026-09-03_Mary_Joh-1.pdf" target="_blank" rel="noopener noreferrer">Mon CV</a>
             </div>
-            <div class="tableau-colonne">
-                <p><strong>Fiche réalisation professionnelle</strong></p>
-                <embed src="E6-Situation-pro-n°1-modele.pdf" type="application/pdf" width="100%" height="800px" />
-            </div>
-        </div>
-    </div>
- 
-     <hr class="separateur">
-    <div id="cv" class="section" style="display: flex; justify-content: center; align-items: center;">
-        <a class="btn-projet" href="CV_2026-09-03_Mary_Joh-1.pdf" target="_blank" rel="noopener noreferrer">Mon CV</a>
-    </div>
-    
-    <hr class="separateur">
-    <div id="Contact" class="section" style="display: flex; justify-content: center; align-items: center;">
-        <a class="btn-projet" href="contact.html">Me contacter</a>
-    </div>
-    </main>
 
-    <script>
+            <div id="Contact" class="section section-centree">
+                <a class="btn-projet" href="contact.html">Me contacter</a>
+            </div>
+        </main>
+
+        <script>
 (function(){var r=document.documentElement;function u(){var m=r.scrollHeight-window.innerHeight;r.style.setProperty('--py',(m>0?Math.min(100,Math.max(0,window.scrollY/m*100)):0)+'%');}window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);window.addEventListener('load',u);u();})();
 </script>
-</body>  
+    </body>
 </html>
